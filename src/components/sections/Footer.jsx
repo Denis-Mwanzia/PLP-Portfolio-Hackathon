@@ -1,31 +1,43 @@
 import React, { useState, useEffect } from 'react';
-import styled, { keyframes, css } from 'styled-components';
-import {
-  FaLinkedinIn,
-  FaGithubAlt,
-  FaTwitter,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaWhatsapp,
-  FaDownload,
-  FaTerminal,
-  FaHeart,
-  FaCopy,
-  FaCheck,
-  FaMapMarkerAlt,
-  FaClock,
-  FaRocket,
-  FaCircle,
-  FaExternalLinkAlt,
-} from 'react-icons/fa';
+import styled, { keyframes } from 'styled-components';
+import { FaCodeBranch, FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../../utils/constants';
-import { useSmoothScroll } from '../../hooks/useSmoothScroll';
+
+const REPO_URL = 'https://github.com/Denis-Mwanzia/PLP-Portfolio-Hackathon';
+
+const TERMINAL_COMMANDS = [
+  {
+    cmd: 'whoami',
+    output:
+      'Full-stack builder & ex-fiber tech turning real-world problems into resilient software.',
+  },
+  {
+    cmd: 'colophon',
+    output:
+      'React 18 · Vite 5 · Styled Components · Framer Motion · Hosted on Netlify.',
+  },
+  {
+    cmd: 'origin',
+    output:
+      'Engineered in Nairobi, Kenya — built with clean commits and attention to detail.',
+  },
+  {
+    cmd: 'coffee',
+    output:
+      '2 cups deep. Current bug count is inversely proportional to caffeine levels.',
+  },
+  {
+    cmd: 'status',
+    output:
+      'Open to full-time roles & interesting collaborations. Scroll up to reach out.',
+  },
+];
 
 // Keyframes
-const pulseRadar = keyframes`
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+const pulseDot = keyframes`
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 `;
 
 const shimmerBorder = keyframes`
@@ -38,28 +50,22 @@ const blinkCursor = keyframes`
   50% { opacity: 0; }
 `;
 
-const rocketHover = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-`;
-
-// Container with proper bottom padding on mobile for fixed navigation bar
+// Styled Components
 const FooterContainer = styled.footer`
   background-color: var(--container-color);
   position: relative;
   overflow: hidden;
   color: var(--title-color);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-  padding-top: 4rem;
-  /* Extra bottom padding on mobile screens (< 768px) to clear the bottom nav bar */
-  padding-bottom: calc(var(--header-height, 3rem) + 2.5rem);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  padding-top: 3rem;
+  /* Clear fixed mobile bottom navigation bar */
+  padding-bottom: calc(var(--header-height, 3rem) + 2rem);
 
   @media screen and (min-width: 768px) {
-    padding-top: 4.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
   }
 
-  /* Radiant ambient gradient line along top border */
   &::before {
     content: '';
     position: absolute;
@@ -80,167 +86,43 @@ const FooterContainer = styled.footer`
   }
 `;
 
-// Inner Wrapper
 const FooterInner = styled.div`
   max-width: 1140px;
   margin: 0 auto;
   padding: 0 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 2.75rem;
+  gap: 2rem;
 
   @media screen and (min-width: 768px) {
     padding: 0 1.5rem;
   }
 `;
 
-// Top Interactive Banner / CTA Card
-const PreFooterCard = styled.div`
-  background: var(--body-color);
-  border: 1px solid var(--surface-outline);
-  border-radius: 1.25rem;
-  padding: 1.5rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  box-shadow: 0 10px 30px var(--shadow-light);
-  position: relative;
-  overflow: hidden;
-
-  @media screen and (min-width: 480px) {
-    padding: 1.75rem 1.5rem;
-  }
-
-  @media screen and (min-width: 768px) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2rem 2.5rem;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 180px;
-    height: 180px;
-    background: radial-gradient(
-      circle,
-      rgba(var(--hue-color), 69%, 61%, 0.12) 0%,
-      transparent 70%
-    );
-    pointer-events: none;
-  }
-`;
-
-const PreFooterContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-`;
-
-const PreFooterTitle = styled.h3`
-  font-size: clamp(1.15rem, 3vw + 0.3rem, 1.45rem);
-  font-weight: var(--font-bold);
-  color: var(--title-color);
-  margin: 0;
-
-  span {
-    color: var(--first-color);
-  }
-`;
-
-const PreFooterSub = styled.p`
-  font-size: var(--small-font-size);
-  color: var(--text-color);
-  margin: 0;
-  max-width: 520px;
-  line-height: 1.5;
-`;
-
-const PreFooterActions = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-`;
-
-const PrimaryCtaBtn = styled.a`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--first-color);
-  color: #ffffff;
-  padding: 0.7rem 1.25rem;
-  border-radius: 0.75rem;
-  font-size: var(--small-font-size);
-  font-weight: var(--font-semi-bold);
-  text-decoration: none;
-  transition: all 0.25s ease;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(var(--hue-color), 69%, 61%, 0.35);
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(var(--hue-color), 69%, 61%, 0.45);
-    color: #ffffff;
-  }
-`;
-
-const CopyEmailBtn = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--container-color);
-  color: ${(p) => (p.$copied ? '#10b981' : 'var(--title-color)')};
-  border: 1px solid ${(p) => (p.$copied ? '#10b981' : 'var(--surface-outline)')};
-  padding: 0.7rem 1.15rem;
-  border-radius: 0.75rem;
-  font-size: var(--small-font-size);
-  font-weight: var(--font-medium);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-
-  &:hover {
-    border-color: var(--first-color);
-    color: var(--first-color);
-    transform: translateY(-2px);
-  }
-`;
-
-// Main 4-Column Responsive Grid
-const FooterGrid = styled.div`
+const MainRow = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.25rem;
+  gap: 1.75rem;
+  align-items: stretch;
 
-  @media screen and (min-width: 540px) {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 2rem;
-    row-gap: 2.5rem;
-  }
-
-  @media screen and (min-width: 968px) {
-    grid-template-columns: 1.4fr 0.9fr 1.1fr 1fr;
+  @media screen and (min-width: 820px) {
+    grid-template-columns: 1fr 1.35fr;
     gap: 2.5rem;
+    align-items: center;
   }
 `;
 
-// Brand Column
-const BrandColumn = styled.div`
+const IdentityPanel = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
 `;
 
-const FooterBrandTitle = styled.h2`
-  font-size: clamp(1.35rem, 3vw + 0.3rem, 1.6rem);
+const Wordmark = styled.h2`
+  font-size: clamp(1.35rem, 3vw + 0.25rem, 1.65rem);
   font-weight: var(--font-bold);
   color: var(--title-color);
+  letter-spacing: -0.02em;
   margin: 0;
 
   span {
@@ -248,639 +130,337 @@ const FooterBrandTitle = styled.h2`
   }
 `;
 
-const FooterTagline = styled.p`
+const StatusRow = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+`;
+
+const StatusPill = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--body-color);
+  border: 1px solid var(--surface-outline);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+`;
+
+const StatusDot = styled.span`
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: ${(p) => (p.$online ? '#10b981' : '#f59e0b')};
+  animation: ${(p) => (p.$online ? pulseDot : 'none')} 2s infinite ease-in-out;
+`;
+
+const LiveClock = styled.span`
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+`;
+
+const PersonalNote = styled.p`
   font-size: var(--small-font-size);
   color: var(--text-color);
   line-height: 1.6;
+  max-width: 420px;
   margin: 0;
 `;
 
-// Live Availability Radar Pill
-const AvailabilityBadge = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--body-color);
-  border: 1px solid var(--surface-outline);
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  width: fit-content;
-  max-width: 100%;
-  font-size: var(--smaller-font-size);
-  font-weight: var(--font-medium);
-  color: var(--title-color);
-`;
-
-const LiveRadarDot = styled.span`
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #10b981;
-  display: inline-block;
-  flex-shrink: 0;
-  animation: ${pulseRadar} 2s infinite ease-in-out;
-`;
-
-// Live Time & Location Pill
-const LocationTimeRow = styled.div`
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  font-size: var(--smaller-font-size);
-  color: var(--text-color-light);
-  margin-top: 0.2rem;
-`;
-
-const LocationItem = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-`;
-
-// Links / Sections Columns
-const ColumnHeader = styled.h3`
-  font-size: 0.95rem;
-  font-weight: var(--font-semi-bold);
-  color: var(--title-color);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 1.1rem;
-  position: relative;
-  display: inline-block;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 24px;
-    height: 2px;
-    background: var(--first-color);
-    border-radius: 2px;
-  }
-`;
-
-const LinkList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-`;
-
-const NavItemLink = styled.a`
-  color: var(--text-color);
-  font-size: var(--small-font-size);
-  font-weight: var(--font-medium);
-  text-decoration: none;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  width: fit-content;
-
-  &:hover {
-    color: var(--first-color);
-    transform: translateX(4px);
-  }
-`;
-
-// Tag Cloud for Skills
-const TechTagCloud = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-`;
-
-const TechTag = styled.span`
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: 0.25rem 0.55rem;
-  border-radius: 0.4rem;
-  background: var(--body-color);
-  color: var(--title-color);
-  border: 1px solid var(--surface-outline);
-  transition: all 0.2s ease;
-
-  &:hover {
-    border-color: var(--first-color);
-    color: var(--first-color);
-    transform: translateY(-2px);
-  }
-`;
-
-// Social & Contact Column
-const SocialGrid = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
-`;
-
-const SocialIconButton = styled.a`
-  width: 42px;
-  height: 42px;
-  border-radius: 0.75rem;
-  background: var(--body-color);
-  border: 1px solid var(--surface-outline);
-  color: var(--title-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  text-decoration: none;
-  transition: all 0.25s ease;
-
-  &:hover {
-    background: ${(p) => p.$brandColor || 'var(--first-color)'};
-    color: #ffffff;
-    border-color: ${(p) => p.$brandColor || 'var(--first-color)'};
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  }
-`;
-
-const ResumeDownloadBtn = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--body-color);
-  border: 1px solid var(--surface-outline);
-  color: var(--title-color);
-  padding: 0.55rem 0.95rem;
-  border-radius: 0.6rem;
-  font-size: var(--small-font-size);
-  font-weight: var(--font-medium);
-  text-decoration: none;
-  width: fit-content;
-  transition: all 0.2s ease;
-
-  &:hover {
-    border-color: var(--first-color);
-    color: var(--first-color);
-    transform: translateY(-2px);
-  }
-`;
-
-// Interactive Developer Terminal Strip
-const TerminalStrip = styled.div`
+// Interactive Mini-Terminal
+const TerminalCard = styled.div`
   background: #0d1117;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.85rem;
-  padding: 0.85rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  font-family: 'Fira Code', monospace, Consolas, Courier;
-  font-size: 0.78rem;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-
-  @media screen and (min-width: 768px) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.8rem;
-  }
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-family: ui-monospace, SFMono-Regular, 'Fira Code', Menlo, Consolas, monospace;
 `;
 
-const TerminalLeft = styled.div`
+const TerminalChrome = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  color: #c9d1d9;
-  flex-wrap: wrap;
-
-  @media screen and (min-width: 768px) {
-    flex-wrap: nowrap;
-    white-space: nowrap;
-  }
+  padding: 0.6rem 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 `;
 
-const TerminalDotGroup = styled.div`
+const Dots = styled.div`
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-right: 0.35rem;
+  gap: 6px;
 `;
 
-const WindowDot = styled.span`
+const Dot = styled.span`
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: ${(p) => p.$color};
 `;
 
-const TerminalPrompt = styled.span`
+const TerminalTitle = styled.span`
+  font-size: 0.7rem;
+  color: #8b949e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
+const TerminalBody = styled.div`
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+`;
+
+const CommandLine = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: #c9d1d9;
+  flex-wrap: wrap;
+`;
+
+const Prompt = styled.span`
   color: #58a6ff;
   font-weight: 600;
 `;
 
-const TerminalCommand = styled.span`
+const CmdText = styled.span`
   color: #7ee787;
 `;
 
-const BlinkingCursor = styled.span`
+const Cursor = styled.span`
   display: inline-block;
   width: 7px;
   height: 13px;
   background: #7ee787;
-  vertical-align: middle;
-  margin-left: 2px;
   animation: ${blinkCursor} 1s infinite;
 `;
 
-const TerminalRightStatus = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #8b949e;
-  font-size: 0.72rem;
+const TerminalOutput = styled.p`
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #c9d1d9;
+  min-height: 2.4em;
 `;
 
-// Bottom Copyright & Credits Bar
+const ChipRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+`;
+
+const CmdChip = styled.button`
+  background: ${(p) =>
+    p.$active ? 'rgba(88, 166, 255, 0.2)' : 'rgba(255, 255, 255, 0.05)'};
+  color: ${(p) => (p.$active ? '#79c0ff' : '#8b949e')};
+  border: 1px solid
+    ${(p) =>
+      p.$active ? 'rgba(88, 166, 255, 0.45)' : 'rgba(255, 255, 255, 0.08)'};
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #f0f6fc;
+    border-color: rgba(88, 166, 255, 0.5);
+    background: rgba(88, 166, 255, 0.14);
+  }
+`;
+
+// Bottom Colophon Bar
 const BottomBar = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.5rem;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--surface-outline);
   text-align: center;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 640px) {
     flex-direction: row;
     text-align: initial;
   }
 `;
 
-const CopyrightText = styled.p`
+const Copyright = styled.p`
   font-size: var(--smaller-font-size);
   color: var(--text-color-light);
   margin: 0;
+`;
+
+const UtilityLinks = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 1.15rem;
   flex-wrap: wrap;
   justify-content: center;
-
-  @media screen and (min-width: 768px) {
-    justify-content: flex-start;
-  }
 `;
 
-const HeartIcon = styled(FaHeart)`
-  color: #ef4444;
-  font-size: 0.75rem;
-`;
-
-const BackToTopButton = styled.button`
+const UtilityLink = styled.a`
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background: var(--body-color);
-  color: var(--title-color);
-  border: 1px solid var(--surface-outline);
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
+  gap: 0.35rem;
   font-size: var(--smaller-font-size);
   font-weight: var(--font-medium);
-  cursor: pointer;
-  transition: all 0.25s ease;
+  color: var(--text-color);
+  transition: color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    background: var(--first-color);
-    color: #ffffff;
-    border-color: var(--first-color);
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(var(--hue-color), 69%, 61%, 0.3);
-
-    svg {
-      animation: ${rocketHover} 0.6s ease infinite;
-    }
+    color: var(--first-color);
+    transform: translateY(-1px);
   }
 `;
 
-// Key Competency Tags
-const CORE_TECH_TAGS = [
-  'MERN Stack',
-  'React.js',
-  'Node.js',
-  'MongoDB',
-  'Python',
-  'GenAI (Vertex AI)',
-  'AWS Cloud',
-  'SQL & Databases',
-  'Cybersecurity',
-  'REST APIs',
-];
+const getNairobiStatus = () => {
+  try {
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-US', {
+      timeZone: 'Africa/Nairobi',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    });
+    const hour24 = Number(
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Nairobi',
+        hour: '2-digit',
+        hour12: false,
+      }).format(now),
+    );
+    return { time, online: hour24 >= 8 && hour24 < 20 };
+  } catch {
+    return { time: 'UTC+3 (EAT)', online: true };
+  }
+};
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const scrollTo = useSmoothScroll();
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [localTime, setLocalTime] = useState('');
+  const [nairobi, setNairobi] = useState(getNairobiStatus);
+  const [activeCmd, setActiveCmd] = useState(TERMINAL_COMMANDS[0]);
 
-  // Live Nairobi, Kenya Time Clock (UTC+3)
   useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Date();
-        const formatted = now.toLocaleTimeString('en-US', {
-          timeZone: 'Africa/Nairobi',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true,
-        });
-        setLocalTime(formatted);
-      } catch {
-        setLocalTime('UTC+3 (EAT)');
-      }
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(() => setNairobi(getNairobiStatus()), 1000);
     return () => clearInterval(interval);
   }, []);
-
-  // Copy Email Handler
-  const handleCopyEmail = () => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(PERSONAL_INFO.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2400);
-    }
-  };
-
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
-    scrollTo(id);
-  };
-
-  const handleBackToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
 
   return (
     <FooterContainer id="footer">
       <FooterInner>
-        {/* Pre-Footer Action Banner: "Let's Build Something Exceptional" */}
-        <PreFooterCard>
-          <PreFooterContent>
-            <PreFooterTitle>
-              Have a Project in Mind or <span>Ready to Hire?</span>
-            </PreFooterTitle>
-            <PreFooterSub>
-              I engineer robust full-stack web applications, scalable APIs, and intelligent AI integrations. Let's create something extraordinary together.
-            </PreFooterSub>
-          </PreFooterContent>
+        <MainRow>
+          <IdentityPanel>
+            <Wordmark>
+              {PERSONAL_INFO.name}
+              <span>.</span>
+            </Wordmark>
 
-          <PreFooterActions>
-            <PrimaryCtaBtn
-              href="#contact"
-              onClick={(e) => handleNavClick(e, 'contact')}
-            >
-              Start a Conversation
-            </PrimaryCtaBtn>
+            <StatusRow>
+              <StatusPill>
+                <StatusDot $online={nairobi.online} />
+                {nairobi.online ? 'Online hours' : 'After hours'} · Nairobi
+              </StatusPill>
+              <LiveClock aria-label="Current local time in Nairobi">
+                {nairobi.time} EAT
+              </LiveClock>
+            </StatusRow>
 
-            <CopyEmailBtn
-              $copied={copiedEmail}
-              onClick={handleCopyEmail}
-              aria-label="Copy Denis Mwanzia's email address"
-            >
-              {copiedEmail ? (
-                <>
-                  <FaCheck /> Email Copied!
-                </>
-              ) : (
-                <>
-                  <FaCopy /> Copy Email
-                </>
-              )}
-            </CopyEmailBtn>
-          </PreFooterActions>
-        </PreFooterCard>
+            <PersonalNote>
+              Always down to talk shop about clean APIs, fiber infrastructure,
+              and practical AI.
+            </PersonalNote>
+          </IdentityPanel>
 
-        {/* Main 4-Column Responsive Grid */}
-        <FooterGrid>
-          {/* Column 1: Brand & Live Availability */}
-          <BrandColumn>
-            <FooterBrandTitle>
-              Denis <span>Mwanzia</span>
-            </FooterBrandTitle>
-            <FooterTagline>
-              Full-Stack Web Developer & IT Specialist passionate about engineering performant, secure, and human-centric software solutions.
-            </FooterTagline>
+          <TerminalCard aria-label="Interactive developer colophon terminal">
+            <TerminalChrome>
+              <Dots aria-hidden="true">
+                <Dot $color="#ff5f56" />
+                <Dot $color="#ffbd2e" />
+                <Dot $color="#27c93f" />
+              </Dots>
+              <TerminalTitle>denis@portfolio — colophon</TerminalTitle>
+            </TerminalChrome>
 
-            <AvailabilityBadge>
-              <LiveRadarDot />
-              Available for New Roles & Projects
-            </AvailabilityBadge>
+            <TerminalBody>
+              <CommandLine>
+                <Prompt>~$</Prompt>
+                <CmdText>{activeCmd.cmd}</CmdText>
+                <Cursor aria-hidden="true" />
+              </CommandLine>
 
-            <LocationTimeRow>
-              <LocationItem>
-                <FaMapMarkerAlt color="var(--first-color)" /> {PERSONAL_INFO.location}
-              </LocationItem>
-              {localTime && (
-                <LocationItem>
-                  <FaClock color="var(--first-color)" /> {localTime} (EAT)
-                </LocationItem>
-              )}
-            </LocationTimeRow>
-          </BrandColumn>
+              <TerminalOutput aria-live="polite">
+                {activeCmd.output}
+              </TerminalOutput>
 
-          {/* Column 2: Navigation Links */}
-          <div>
-            <ColumnHeader>Navigation</ColumnHeader>
-            <LinkList>
-              <li>
-                <NavItemLink
-                  href="#home"
-                  onClick={(e) => handleNavClick(e, 'home')}
-                >
-                  Home
-                </NavItemLink>
-              </li>
-              <li>
-                <NavItemLink
-                  href="#about"
-                  onClick={(e) => handleNavClick(e, 'about')}
-                >
-                  About Denis
-                </NavItemLink>
-              </li>
-              <li>
-                <NavItemLink
-                  href="#skills"
-                  onClick={(e) => handleNavClick(e, 'skills')}
-                >
-                  Technical Skills
-                </NavItemLink>
-              </li>
-              <li>
-                <NavItemLink
-                  href="#qualification"
-                  onClick={(e) => handleNavClick(e, 'qualification')}
-                >
-                  Qualifications & Certs
-                </NavItemLink>
-              </li>
-              <li>
-                <NavItemLink
-                  href="#services"
-                  onClick={(e) => handleNavClick(e, 'services')}
-                >
-                  Services Offered
-                </NavItemLink>
-              </li>
-              <li>
-                <NavItemLink
-                  href="#projects"
-                  onClick={(e) => handleNavClick(e, 'projects')}
-                >
-                  Featured Projects
-                </NavItemLink>
-              </li>
-              <li>
-                <NavItemLink
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, 'contact')}
-                >
-                  Get in Touch
-                </NavItemLink>
-              </li>
-            </LinkList>
-          </div>
+              <ChipRow role="group" aria-label="Terminal commands">
+                {TERMINAL_COMMANDS.map((item) => {
+                  const isActive = activeCmd.cmd === item.cmd;
+                  return (
+                    <CmdChip
+                      key={item.cmd}
+                      type="button"
+                      $active={isActive}
+                      aria-pressed={isActive}
+                      onClick={() => setActiveCmd(item)}
+                    >
+                      $ {item.cmd}
+                    </CmdChip>
+                  );
+                })}
+              </ChipRow>
+            </TerminalBody>
+          </TerminalCard>
+        </MainRow>
 
-          {/* Column 3: Tech Stack & Core Competencies */}
-          <div>
-            <ColumnHeader>Core Competencies</ColumnHeader>
-            <TechTagCloud>
-              {CORE_TECH_TAGS.map((tag) => (
-                <TechTag key={tag}>{tag}</TechTag>
-              ))}
-            </TechTagCloud>
-            <p
-              style={{
-                fontSize: 'var(--smaller-font-size)',
-                color: 'var(--text-color-light)',
-                marginTop: '1rem',
-                lineHeight: 1.5,
-              }}
-            >
-              Certified across MERN stack development, Google Vertex AI, AWS Cloud Infrastructure, and Cybersecurity.
-            </p>
-          </div>
+        <BottomBar>
+          <Copyright>
+            &copy; {currentYear} {PERSONAL_INFO.name} — Crafted with React,
+            Vite &amp; Styled Components.
+          </Copyright>
 
-          {/* Column 4: Social Channels & Direct Contact */}
-          <div>
-            <ColumnHeader>Connect</ColumnHeader>
-            <SocialGrid>
-              <SocialIconButton
-                href={SOCIAL_LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                $brandColor="#0a66c2"
-                aria-label="Connect on LinkedIn"
-                title="LinkedIn Profile"
-              >
-                <FaLinkedinIn />
-              </SocialIconButton>
-
-              <SocialIconButton
-                href={SOCIAL_LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                $brandColor="#24292e"
-                aria-label="Explore GitHub"
-                title="GitHub Profile"
-              >
-                <FaGithubAlt />
-              </SocialIconButton>
-
-              {SOCIAL_LINKS.twitter && SOCIAL_LINKS.twitter !== '#' && (
-                <SocialIconButton
-                  href={SOCIAL_LINKS.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  $brandColor="#1da1f2"
-                  aria-label="Follow on Twitter / X"
-                  title="Twitter / X Profile"
-                >
-                  <FaTwitter />
-                </SocialIconButton>
-              )}
-
-              <SocialIconButton
-                href={`mailto:${PERSONAL_INFO.email}`}
-                $brandColor="#ea4335"
-                aria-label="Send an Email"
-                title="Send Direct Email"
-              >
-                <FaEnvelope />
-              </SocialIconButton>
-
-              {PERSONAL_INFO.phone && (
-                <SocialIconButton
-                  href={`tel:${PERSONAL_INFO.phone}`}
-                  $brandColor="#10b981"
-                  aria-label="Call Denis Mwanzia"
-                  title="Direct Phone Line"
-                >
-                  <FaPhoneAlt />
-                </SocialIconButton>
-              )}
-            </SocialGrid>
-
-            <ResumeDownloadBtn
-              href={PERSONAL_INFO.resumeUrl || '/assets/resume.pdf'}
-              download
+          <UtilityLinks>
+            <UtilityLink
+              href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <FaDownload /> Download Resume (.pdf)
-            </ResumeDownloadBtn>
-          </div>
-        </FooterGrid>
-
-        {/* Developer Terminal Easter Egg Strip */}
-        <TerminalStrip>
-          <TerminalLeft>
-            <TerminalDotGroup>
-              <WindowDot $color="#ff5f56" />
-              <WindowDot $color="#ffbd2e" />
-              <WindowDot $color="#27c93f" />
-            </TerminalDotGroup>
-            <TerminalPrompt>denis@dev:~$</TerminalPrompt>
-            <TerminalCommand>git status</TerminalCommand>
-            <span style={{ color: '#8b949e' }}>— On branch main: 100% committed to engineering human-centric web solutions.</span>
-            <BlinkingCursor />
-          </TerminalLeft>
-
-          <TerminalRightStatus>
-            <FaCircle size={8} color="#27c93f" /> System Online • All Checks Passing
-          </TerminalRightStatus>
-        </TerminalStrip>
-
-        {/* Bottom Copyright & Back to Top */}
-        <BottomBar>
-          <CopyrightText>
-            &copy; {currentYear} Denis Mwanzia. Crafted with <HeartIcon /> for full-stack excellence.
-          </CopyrightText>
-
-          <BackToTopButton
-            onClick={handleBackToTop}
-            aria-label="Scroll back to the top of the page"
-          >
-            <FaRocket /> Back to Top
-          </BackToTopButton>
+              <FaCodeBranch aria-hidden="true" /> View Source
+            </UtilityLink>
+            <UtilityLink
+              href={SOCIAL_LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+            >
+              <FaGithub aria-hidden="true" /> GitHub
+            </UtilityLink>
+            <UtilityLink
+              href={SOCIAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <FaLinkedinIn aria-hidden="true" /> LinkedIn
+            </UtilityLink>
+          </UtilityLinks>
         </BottomBar>
       </FooterInner>
     </FooterContainer>
