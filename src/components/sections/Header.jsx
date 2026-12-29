@@ -129,6 +129,14 @@ const NavBtns = styled.div`
   display: flex;
   align-items: center;
   column-gap: 1rem;
+
+  @media screen and (min-width: 768px) {
+    margin-left: 1.5rem;
+  }
+
+  @media screen and (min-width: 1024px) {
+    margin-left: 2rem;
+  }
 `;
 
 const ChangeThemeBtn = styled.button`
