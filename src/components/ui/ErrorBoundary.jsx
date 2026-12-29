@@ -10,9 +10,10 @@ const ErrorContainer = styled.div`
   min-height: 400px;
   padding: 2rem;
   text-align: center;
-  background: var(--off-white);
+  background: var(--container-color);
   border-radius: var(--radius-xl);
   margin: 2rem 0;
+  border: 1px solid var(--surface-outline);
 `;
 
 const ErrorIcon = styled.div`
@@ -22,13 +23,13 @@ const ErrorIcon = styled.div`
 `;
 
 const ErrorTitle = styled.h2`
-  color: var(--dark-gray);
+  color: var(--title-color);
   margin-bottom: 1rem;
   font-size: 1.5rem;
 `;
 
 const ErrorMessage = styled.p`
-  color: var(--medium-gray);
+  color: var(--text-color);
   margin-bottom: 2rem;
   max-width: 500px;
   line-height: 1.6;
@@ -39,7 +40,7 @@ const RetryButton = styled.button`
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: var(--primary-blue);
+  background: var(--first-color);
   color: white;
   border: none;
   border-radius: var(--radius-lg);
@@ -48,7 +49,7 @@ const RetryButton = styled.button`
   transition: all 0.3s ease;
 
   &:hover {
-    background: var(--hover-blue);
+    background: var(--first-color-alt);
     transform: translateY(-2px);
   }
 `;
@@ -59,7 +60,7 @@ class ErrorBoundary extends React.Component {
     this.state = { hasError: false, error: null, errorInfo: null };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -69,8 +70,7 @@ class ErrorBoundary extends React.Component {
       errorInfo: errorInfo,
     });
 
-    // Log error to console in development
-    if (process.env.NODE_ENV === 'development') {
+    if (import.meta.env?.DEV) {
       console.error('ErrorBoundary caught an error:', error, errorInfo);
     }
   }

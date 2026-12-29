@@ -119,15 +119,54 @@ export const CERTIFICATIONS_DATA = [
       'Comprehensive AI literacy program covering artificial intelligence fundamentals, machine learning concepts, and AI ethics in modern technology.',
   },
   {
-    title: 'BwAI Certificate of Completion',
+    title: 'Full-Stack Development — MERN Track',
+    subtitle: 'Power Learn Project (PLP)',
+    date: '2025',
+    icon: 'FaCertificate',
+    issuer: 'Power Learn Project Academy',
+    skills: [
+      'React',
+      'Node.js',
+      'MongoDB',
+      'Express',
+      'REST APIs',
+      'DevOps Fundamentals',
+    ],
+    pdfUrl:
+      '/assets/certificates/denis%20Full-Stack%20Development%20MERN%20Stack%20certificate.pdf',
+    description:
+      'Intensive full-stack engineering training focused on building production-grade MERN applications with modern tooling and best practices.',
+  },
+  {
+    title: 'ICT Graduate Trainee Certification',
+    subtitle: 'ICT Authority Smart Academy',
+    date: '2024',
+    icon: 'FaCertificate',
+    issuer: 'ICT Authority Kenya',
+    skills: [
+      'ICT Infrastructure',
+      'Networking',
+      'Digital Transformation',
+      'Professional Development',
+    ],
+    pdfUrl: '/assets/certificates/ICT%20Graduate.pdf',
+    description:
+      'Professional certification from the ICT Authority graduate program covering enterprise ICT infrastructure, support operations, and digital transformation initiatives.',
+  },
+  {
+    title: 'Generative AI',
     subtitle: 'Unstacked Labs',
     date: '2025',
     icon: 'FaCertificate',
     issuer: 'Unstacked Labs',
-    skills: ['AI', 'Building with AI', 'Practical AI Applications'],
+    skills: [
+      'Google Generative AI(Genkit, ADK and Vertex AI)',
+      'Building with AI',
+      'Practical AI Applications',
+    ],
     pdfUrl: '/assets/certificates/unstacked-labs-bwai-certificate.pdf',
     description:
-      'Certificate of completion for the Unstacked Labs BwAI (Building with AI) program, covering practical AI integration and applications.',
+      'Certificate of completion for the Unstacked Labs BwAI (Building with AI) program, covering Google ADK, Genkit and Vertex AI.',
   },
   {
     title: 'Cloud Infrastructure and Services',
@@ -138,7 +177,7 @@ export const CERTIFICATIONS_DATA = [
     skills: ['Cloud Computing', 'Infrastructure', 'Cloud Services'],
     pdfUrl: '/assets/certificates/cloud-infrastructure-and-services.pdf',
     description:
-      'Training in cloud infrastructure and services, covering deployment, management, and best practices for cloud-based solutions.',
+      'Training in cloud infrastructure and services(AWS), covering deployment, management, and best practices for cloud-based solutions.',
   },
 ];
 

@@ -4,19 +4,19 @@ import styled from 'styled-components';
 const ImageContainer = styled.div`
   position: relative;
   overflow: hidden;
-  background: var(--light-gray);
+  background: var(--container-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: ${(props) => props.minHeight || '200px'};
+  min-height: ${(props) => props.$minHeight || '200px'};
 `;
 
-const LazyImage = styled.img`
+const StyledImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: opacity 0.3s ease;
-  opacity: ${(props) => (props.loaded ? 1 : 0)};
+  opacity: ${(props) => (props.$loaded ? 1 : 0)};
 `;
 
 const Placeholder = styled.div`
@@ -25,7 +25,7 @@ const Placeholder = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, var(--surface-outline) 25%, var(--container-color) 50%, var(--surface-outline) 75%);
   background-size: 200% 100%;
   animation: loading 1.5s infinite;
 
@@ -39,7 +39,7 @@ const Placeholder = styled.div`
   }
 `;
 
-const LazyImageComponent = ({
+const LazyImage = ({
   src,
   alt,
   minHeight,
@@ -75,19 +75,15 @@ const LazyImageComponent = ({
     return () => observer.disconnect();
   }, [containerEl]);
 
-  const handleLoad = () => {
-    setLoaded(true);
-  };
-
   return (
-    <ImageContainer ref={refCallback} minHeight={minHeight} {...props}>
+    <ImageContainer ref={refCallback} $minHeight={minHeight} {...props}>
       {!loaded && <Placeholder />}
       {inView && (
-        <LazyImage
+        <StyledImage
           src={src}
           alt={alt}
-          loaded={loaded}
-          onLoad={handleLoad}
+          $loaded={loaded}
+          onLoad={() => setLoaded(true)}
           loading="lazy"
           decoding={decoding}
           sizes={sizes}
@@ -100,4 +96,4 @@ const LazyImageComponent = ({
   );
 };
 
-export default LazyImageComponent;
+export default LazyImage;

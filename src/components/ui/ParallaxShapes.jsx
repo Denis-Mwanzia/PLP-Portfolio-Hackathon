@@ -10,6 +10,7 @@ import {
 const Layer = styled.div`
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
 `;
@@ -36,7 +37,6 @@ const ParallaxShapes = ({ shapes = [], intensity = 30 }) => {
   const { scrollYProgress } = useScroll();
   const prefersReducedMotion = useReducedMotion();
 
-  // Hooks must be called unconditionally at top level — fixed number of useTransform calls
   const y0 = useTransform(scrollYProgress, [0, 1], [-1 * intensity, intensity]);
   const y1 = useTransform(
     scrollYProgress,
