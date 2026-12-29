@@ -13,10 +13,22 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://denismwanzia.netlify.app/#resume</loc>
+    <loc>https://denismwanzia.netlify.app/#skills</loc>
     <lastmod>2025-01-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denismwanzia.netlify.app/#qualification</loc>
+    <lastmod>2025-01-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denismwanzia.netlify.app/#services</loc>
+    <lastmod>2025-01-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://denismwanzia.netlify.app/#projects</loc>

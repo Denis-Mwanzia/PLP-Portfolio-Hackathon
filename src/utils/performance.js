@@ -4,7 +4,7 @@ export const measurePerformance = (name, fn) => {
   const result = fn();
   const end = performance.now();
 
-  if (process.env.NODE_ENV === 'development') {
+  if (import.meta.env?.DEV) {
     console.log(`${name} took ${end - start} milliseconds`);
   }
 
@@ -16,7 +16,7 @@ export const measureAsyncPerformance = async (name, fn) => {
   const result = await fn();
   const end = performance.now();
 
-  if (process.env.NODE_ENV === 'development') {
+  if (import.meta.env?.DEV) {
     console.log(`${name} took ${end - start} milliseconds`);
   }
 
