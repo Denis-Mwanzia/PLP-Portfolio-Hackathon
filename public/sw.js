@@ -1,19 +1,10 @@
-const CACHE_NAME = 'denis-portfolio-v1';
-const urlsToCache = [
-  '/',
-  '/static/css/main.css',
-  '/static/js/main.js',
-  '/assets/passport.jpg',
-  '/assets/about.PNG',
-  '/assets/homeImage.jpg',
-  '/assets/resume.pdf',
-];
+const CACHE_NAME = 'denis-portfolio-v3';
+const urlsToCache = ['/', '/assets/passport-cutout.png?v=5', '/assets/resume.pdf'];
 
 // Install event
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('Opened cache');
       return cache.addAll(urlsToCache);
     })
   );
@@ -21,11 +12,17 @@ self.addEventListener('install', (event) => {
 
 // Fetch event
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      // Return cached version or fetch from network
-      return response || fetch(event.request);
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request)),
   );
 });
 

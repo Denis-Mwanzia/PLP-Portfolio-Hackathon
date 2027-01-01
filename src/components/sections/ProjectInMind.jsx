@@ -4,15 +4,15 @@ import { FaPaperPlane } from 'react-icons/fa';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 
 const ProjectSection = styled.section`
-  padding: 3rem 0;
+  padding: 3.5rem 0;
 
   @media screen and (min-width: 768px) {
-    padding: 5rem 0;
+    padding: 5.5rem 0;
   }
 `;
 
 const ProjectBg = styled.div`
-  background: var(--accent-gradient, linear-gradient(140deg, var(--first-color) 0%, var(--first-color-alt) 100%));
+  background: var(--first-color-second);
   padding: 2.25rem 1.25rem;
   border-radius: 1.25rem;
   box-shadow: 0 15px 35px rgba(74, 108, 247, 0.25);
@@ -66,14 +66,16 @@ const ProjectDescription = styled.p`
 
 const ProjectImg = styled.img`
   width: 100%;
-  max-width: 200px;
+  max-width: 220px;
   height: auto;
+  border: none;
+  border-radius: 0;
   justify-self: center;
   margin: 1.5rem auto 0;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+  box-shadow: none;
 
   @media screen and (min-width: 768px) {
-    max-width: 260px;
+    max-width: 240px;
     margin: 0;
   }
 `;
@@ -92,9 +94,10 @@ const ProjectInMind = () => {
         <ProjectBg>
           <ProjectContainer>
             <ProjectData>
-              <ProjectTitle>Have a New Project in Mind?</ProjectTitle>
+              <ProjectTitle>Have a new project in mind?</ProjectTitle>
               <ProjectDescription>
-                Reach out today to turn your ideas into performant, accessible, and production-ready applications.
+                Contact me now and let&apos;s turn your idea into a dependable,
+                production-ready application.
               </ProjectDescription>
               <a
                 href="#contact"
@@ -105,7 +108,7 @@ const ProjectInMind = () => {
               </a>
             </ProjectData>
 
-            <ProjectImg src="/assets/project.png" alt="Project in mind illustration" />
+            <ProjectImg src="/assets/project.png" alt="Denis Mwanzia" />
           </ProjectContainer>
         </ProjectBg>
       </div>

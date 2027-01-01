@@ -11,10 +11,10 @@ import {
 } from 'react-icons/fa';
 
 const ServicesSection = styled.section`
-  padding: 2rem 0 4rem;
+  padding: 3.5rem 0 4.5rem;
 
   @media screen and (min-width: 768px) {
-    padding: 6rem 0 2rem;
+    padding: 7.5rem 0 3.5rem;
   }
 `;
 
@@ -36,16 +36,32 @@ const ServicesContainer = styled.div`
 
 const ServicesContent = styled.div`
   position: relative;
-  background-color: var(--container-color);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--container-color) 25%, var(--surface-card-hover) 150%);
   border: 1px solid var(--surface-outline);
   padding: 2rem 1.25rem 1.5rem;
-  border-radius: 0.85rem;
-  box-shadow: var(--shadow-light);
+  border-radius: 1rem;
+  box-shadow: 0 10px 26px var(--shadow-light);
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: var(--accent-gradient);
+    opacity: 0.55;
+    transform: scaleX(0.45);
+    transform-origin: left;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
 
   @media screen and (min-width: 480px) {
     padding: 2.25rem 1.5rem 1.5rem;
@@ -56,16 +72,22 @@ const ServicesContent = styled.div`
     border-color: var(--first-color);
     transform: translateY(-5px);
   }
+
+  &:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 `;
 
 const ServicesIcon = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 54px;
+  height: 54px;
   border-radius: 0.75rem;
-  background: var(--badge-bg);
+  background: linear-gradient(145deg, var(--badge-bg), var(--container-color));
+  border: 1px solid var(--surface-outline);
   font-size: 1.65rem;
   color: var(--first-color);
   margin-bottom: var(--mb-1-5);
@@ -212,7 +234,7 @@ const Services = () => {
       title: 'Frontend Engineering',
       icon: FaLaptopCode,
       points: [
-        'I develop modern, responsive user interfaces using React, JavaScript (ES6+), and HTML/CSS.',
+        'I develop modern, responsive user interfaces using React, JavaScript (ES6+) and HTML/CSS.',
         'I craft intuitive UX interactions and smooth visual animations.',
         'I implement accessible (a11y) components following Web standards.',
         'I optimize frontend load speeds and Core Web Vitals.',
@@ -223,9 +245,9 @@ const Services = () => {
       title: 'Backend & APIs',
       icon: FaServer,
       points: [
-        'I design and build RESTful API services with Node.js, Express, and Django.',
+        'I design and build RESTful API services with Node.js, Express and Django.',
         'I construct structured relational (MySQL) and NoSQL (MongoDB) databases.',
-        'I handle user authentication, authorization, and secure data pipelines.',
+        'I handle user authentication, authorization and secure data pipelines.',
         'I integrate third-party APIs and cloud backend services.',
       ],
     },
@@ -234,8 +256,8 @@ const Services = () => {
       title: 'Networking & IT Solutions',
       icon: FaNetworkWired,
       points: [
-        'I configure enterprise MikroTik routing, firewall rules, and VPN tunnels.',
-        'I perform FTTH fiber optical installation, testing, and splicing.',
+        'I configure enterprise MikroTik routing, firewall rules and VPN tunnels.',
+        'I perform FTTH fiber optical installation, testing and splicing.',
         'I manage Linux and Windows server environments for enterprise support.',
         'I provide cybersecurity assessment and IT infrastructure consulting.',
       ],

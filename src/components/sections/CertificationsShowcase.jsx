@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import styled, { keyframes, css } from 'styled-components';
+import React, { useState, useEffect } from 'react';
+import styled, { css } from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
-import Tilt from 'react-parallax-tilt';
 import {
   FaCertificate,
   FaAward,
@@ -23,25 +22,7 @@ import {
   FaTimes,
   FaFilePdf,
   FaBuilding,
-  FaSearch,
-  FaFilter,
 } from 'react-icons/fa';
-
-// Keyframe Animations
-const shimmerSweep = keyframes`
-  0% { transform: translateX(-150%) rotate(25deg); }
-  100% { transform: translateX(250%) rotate(25deg); }
-`;
-
-const pulseGlow = keyframes`
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.18); }
-`;
-
-const floatIcon = keyframes`
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-3px); }
-`;
 
 // Certifications Enhanced Data
 export const CERTIFICATES_DATA = [
@@ -58,7 +39,7 @@ export const CERTIFICATES_DATA = [
     file: 'denis Full-Stack Development MERN Stack certificate.pdf',
     pdfUrl: '/assets/certificates/denis%20Full-Stack%20Development%20MERN%20Stack%20certificate.pdf',
     description:
-      'Rigorous software engineering certification focused on modern MERN stack architecture, asynchronous APIs, component design, and production deployment.',
+      'Rigorous software engineering certification focused on modern MERN stack architecture, asynchronous APIs, component design and production deployment.',
     icon: FaCode,
     theme: {
       accent: '#10b981',
@@ -81,7 +62,7 @@ export const CERTIFICATES_DATA = [
     file: 'OIAI25-ER35KX.pdf',
     pdfUrl: '/assets/certificates/OIAI25-ER35KX.pdf',
     description:
-      'Accredited program certifying foundations of artificial intelligence, machine learning pipelines, algorithmic thinking, and ethical AI deployment.',
+      'Accredited program certifying foundations of artificial intelligence, machine learning pipelines, algorithmic thinking and ethical AI deployment.',
     icon: FaRobot,
     theme: {
       accent: '#a855f7',
@@ -104,7 +85,7 @@ export const CERTIFICATES_DATA = [
     file: 'unstacked-labs-bwai-certificate.pdf',
     pdfUrl: '/assets/certificates/unstacked-labs-bwai-certificate.pdf',
     description:
-      'Specialized practical certification covering Google Vertex AI, Genkit orchestration, agent framework development, and end-to-end generative AI product builds.',
+      'Specialized practical certification covering Google Vertex AI, Genkit orchestration, agent framework development and end-to-end generative AI product builds.',
     icon: FaMagic,
     theme: {
       accent: '#ec4899',
@@ -127,7 +108,7 @@ export const CERTIFICATES_DATA = [
     file: 'cloud-infrastructure-and-services.pdf',
     pdfUrl: '/assets/certificates/cloud-infrastructure-and-services.pdf',
     description:
-      'Enterprise-grade cloud certification validating core compute architecture, storage models, secure networking, and resilient infrastructure deployment on AWS.',
+      'Enterprise-grade cloud certification validating core compute architecture, storage models, secure networking and resilient infrastructure deployment on AWS.',
     icon: FaCloud,
     theme: {
       accent: '#f59e0b',
@@ -150,7 +131,7 @@ export const CERTIFICATES_DATA = [
     file: 'cybersecurity-certificate.pdf',
     pdfUrl: '/assets/certificates/cybersecurity-certificate.pdf',
     description:
-      'Advanced cybersecurity accreditation addressing vulnerability management, threat prevention, network security posture, and emergent cyber resilience.',
+      'Advanced cybersecurity accreditation addressing vulnerability management, threat prevention, network security posture and emergent cyber resilience.',
     icon: FaShieldAlt,
     theme: {
       accent: '#ef4444',
@@ -173,7 +154,7 @@ export const CERTIFICATES_DATA = [
     file: 'sql-certificate.pdf',
     pdfUrl: '/assets/certificates/sql-certificate.pdf',
     description:
-      'Comprehensive database mastery covering complex relational queries, stored procedures, schema normalization, and query performance tuning.',
+      'Comprehensive database mastery covering complex relational queries, stored procedures, schema normalization and query performance tuning.',
     icon: FaDatabase,
     theme: {
       accent: '#3b82f6',
@@ -196,7 +177,7 @@ export const CERTIFICATES_DATA = [
     file: 'ICT Graduate.pdf',
     pdfUrl: '/assets/certificates/ICT%20Graduate.pdf',
     description:
-      'Professional certification from the ICT Authority graduate program covering enterprise ICT infrastructure, support operations, and digital transformation initiatives.',
+      'Professional certification from the ICT Authority graduate program covering enterprise ICT infrastructure, support operations and digital transformation initiatives.',
     icon: FaGraduationCap,
     theme: {
       accent: '#0ea5e9',
@@ -208,36 +189,31 @@ export const CERTIFICATES_DATA = [
   },
 ];
 
-const CATEGORIES = [
-  { id: 'all', label: 'All Credentials', count: 7 },
-  { id: 'dev', label: 'Full-Stack', count: 1 },
-  { id: 'ai', label: 'AI & GenAI', count: 2 },
-  { id: 'cloud', label: 'Cloud & DevOps', count: 1 },
-  { id: 'security', label: 'Security', count: 1 },
-  { id: 'data', label: 'Database', count: 1 },
-  { id: 'graduate', label: 'Graduate', count: 1 },
-];
-
 // Styled Components
 const ShowcaseContainer = styled.div`
   width: 100%;
-  max-width: 1140px;
+  max-width: 968px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
+
+  @media screen and (min-width: 768px) {
+    gap: 1.75rem;
+  }
 `;
 
 // Metrics Highlight Ribbon
 const MetricsBar = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem;
-  background: var(--container-color);
-  border: 1px solid var(--surface-outline);
-  border-radius: 1rem;
-  padding: 0.85rem 1rem;
-  box-shadow: 0 4px 20px var(--shadow-light);
+  gap: 0;
+  background: transparent;
+  border-top: 1px solid var(--surface-outline);
+  border-bottom: 1px solid var(--surface-outline);
+  border-radius: 0;
+  padding: 0.25rem 0;
+  box-shadow: none;
 
   @media screen and (min-width: 440px) {
     grid-template-columns: repeat(2, 1fr);
@@ -245,8 +221,8 @@ const MetricsBar = styled.div`
 
   @media screen and (min-width: 768px) {
     grid-template-columns: repeat(4, 1fr);
-    padding: 1rem 1.75rem;
-    gap: 1rem;
+    padding: 0.25rem 0;
+    gap: 0;
   }
 `;
 
@@ -301,116 +277,6 @@ const MetricLabel = styled.span`
   text-overflow: ellipsis;
 `;
 
-// Controls: Category Pills & Search Filter
-const ControlsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: 100%;
-
-  @media screen and (min-width: 768px) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-`;
-
-const CategoryPills = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-`;
-
-const CategoryBtn = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: ${(p) => (p.$active ? 'var(--first-color)' : 'var(--container-color)')};
-  color: ${(p) => (p.$active ? '#ffffff' : 'var(--title-color)')};
-  border: 1px solid ${(p) => (p.$active ? 'var(--first-color)' : 'var(--surface-outline)')};
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  font-size: var(--small-font-size);
-  font-weight: var(--font-medium);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  white-space: nowrap;
-  box-shadow: ${(p) => (p.$active ? '0 4px 14px rgba(var(--hue-color), 69%, 61%, 0.35)' : 'none')};
-
-  &:hover {
-    border-color: var(--first-color);
-    transform: translateY(-2px);
-  }
-`;
-
-const PillCount = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  background: ${(p) => (p.$active ? 'rgba(255, 255, 255, 0.25)' : 'var(--surface-outline)')};
-  color: inherit;
-`;
-
-const SearchBox = styled.div`
-  position: relative;
-  width: 100%;
-  max-width: 320px;
-  min-width: 0;
-`;
-
-const SearchInput = styled.input`
-  width: 100%;
-  padding: 0.55rem 2.2rem 0.55rem 2.2rem;
-  background: var(--container-color);
-  border: 1px solid var(--surface-outline);
-  border-radius: 999px;
-  font-size: var(--small-font-size);
-  color: var(--title-color);
-  outline: none;
-  transition: all 0.25s ease;
-
-  &:focus {
-    border-color: var(--first-color);
-    box-shadow: 0 0 0 3px rgba(var(--hue-color), 69%, 61%, 0.15);
-  }
-
-  &::placeholder {
-    color: var(--text-color-light);
-  }
-`;
-
-const SearchIconWrap = styled.div`
-  position: absolute;
-  left: 0.85rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-color-light);
-  font-size: 0.85rem;
-  pointer-events: none;
-`;
-
-const ClearSearchBtn = styled.button`
-  position: absolute;
-  right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: var(--text-color-light);
-  cursor: pointer;
-  padding: 0.2rem;
-  display: flex;
-  align-items: center;
-
-  &:hover {
-    color: var(--title-color);
-  }
-`;
-
 // Certifications Grid
 const CardsGrid = styled(motion.div)`
   display: grid;
@@ -420,22 +286,16 @@ const CardsGrid = styled(motion.div)`
   @media screen and (min-width: 640px) {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  @media screen and (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
 `;
 
-// Creative 3D Tilt Card Component
-const CardWrapper = styled(Tilt)`
-  transform-style: preserve-3d;
+const CardWrapper = styled.div`
   height: 100%;
-  border-radius: 1.25rem;
+  border-radius: 0.75rem;
 `;
 
 const CertCardContainer = styled(motion.div)`
   background: var(--container-color);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   border: 1px solid var(--surface-outline);
   position: relative;
   overflow: hidden;
@@ -446,79 +306,38 @@ const CertCardContainer = styled(motion.div)`
   box-shadow: 0 6px 20px var(--shadow-light);
 
   &:hover {
-    border-color: ${(p) => p.$accentColor || 'var(--first-color)'};
-    box-shadow: 0 16px 36px ${(p) => p.$glowColor || 'var(--shadow-medium)'};
+    border-color: var(--first-color);
+    box-shadow: 0 14px 28px var(--shadow-light);
   }
 `;
 
-// Card Crest Header
-const CardBanner = styled.div`
-  height: 85px;
-  background: ${(p) => p.$gradient || 'var(--accent-gradient)'};
-  position: relative;
-  overflow: hidden;
+const CardHeader = styled.div`
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1rem;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.12;
-    background-image: radial-gradient(#ffffff 1px, transparent 1px);
-    background-size: 8px 8px;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.3) 50%,
-      transparent 100%
-    );
-    animation: ${shimmerSweep} 4.5s infinite linear;
-    pointer-events: none;
-  }
+  gap: 0.75rem;
 `;
 
 const CategoryBadge = styled.span`
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
+  background: var(--badge-bg);
+  color: var(--first-color);
   font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.65rem;
+  font-weight: var(--font-medium);
+  padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  z-index: 2;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 `;
 
 const VerifiedIndicator = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 0.65rem;
-  font-weight: 600;
-  padding: 0.25rem 0.6rem;
+  background: var(--badge-bg);
+  color: var(--text-color);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  padding: 0.25rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  z-index: 2;
+  border: 1px solid var(--surface-outline);
 `;
 
 const PulseDot = styled.span`
@@ -526,48 +345,39 @@ const PulseDot = styled.span`
   height: 7px;
   border-radius: 50%;
   background-color: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  animation: ${pulseGlow} 2s infinite ease-in-out;
 `;
 
 // Floating 3D Icon Medallion
 const MedallionWrap = styled.div`
-  position: absolute;
-  top: 50px;
-  left: 1.25rem;
-  width: 52px;
-  height: 52px;
-  border-radius: 1rem;
-  background: var(--container-color);
-  padding: 4px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-  z-index: 5;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: var(--badge-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--surface-outline);
 `;
 
 const MedallionInner = styled.div`
   width: 100%;
   height: 100%;
   border-radius: 0.75rem;
-  background: ${(p) => p.$gradient || 'var(--accent-gradient)'};
-  color: #ffffff;
+  background: var(--badge-bg);
+  color: var(--first-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.45rem;
-  animation: ${floatIcon} 3.5s ease-in-out infinite;
+  font-size: 1.15rem;
 `;
 
 // Card Main Content Area
 const CardBody = styled.div`
-  padding: 1.85rem 1.25rem 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 0.65rem;
+  gap: 0.6rem;
 `;
 
 const CardTitle = styled.h3`
@@ -576,10 +386,10 @@ const CardTitle = styled.h3`
   color: var(--title-color);
   line-height: 1.35;
   transition: color 0.25s ease;
-  margin-top: 0.25rem;
+  margin-top: 0;
 
   ${CertCardContainer}:hover & {
-    color: ${(p) => p.$accentColor || 'var(--first-color)'};
+    color: var(--first-color);
   }
 `;
 
@@ -666,24 +476,17 @@ const SkillsWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.15rem;
 `;
 
 const SkillBadge = styled.span`
   font-size: 0.7rem;
-  padding: 0.2rem 0.55rem;
+  padding: 0.2rem 0.5rem;
   border-radius: 0.4rem;
-  background: var(--body-color);
-  color: var(--title-color);
-  border: 1px solid var(--surface-outline);
+  background: var(--badge-bg);
+  color: var(--text-color);
+  border: 1px solid transparent;
   font-weight: 500;
-  transition: all 0.2s ease;
-
-  ${CertCardContainer}:hover & {
-    border-color: ${(p) => p.$accentColor || 'var(--first-color)'};
-    background: ${(p) => p.$badgeBg || 'var(--body-color)'};
-  }
 `;
 
 // Card Interactive Actions
@@ -692,7 +495,7 @@ const CardActions = styled.div`
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
   padding-top: 0.85rem;
-  margin-top: 0.5rem;
+  margin-top: auto;
   border-top: 1px solid var(--surface-outline);
 `;
 
@@ -712,13 +515,11 @@ const ActionBtn = styled.button`
   ${(p) =>
     p.$primary
       ? css`
-          background: ${p.$accent || 'var(--first-color)'};
+          background: var(--first-color);
           color: #ffffff;
-          box-shadow: 0 4px 12px ${p.$glow || 'rgba(0,0,0,0.1)'};
+          box-shadow: none;
           &:hover {
             opacity: 0.92;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px ${p.$glow || 'rgba(0,0,0,0.2)'};
           }
         `
       : css`
@@ -767,20 +568,6 @@ const EmptyState = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-`;
-
-const ResetFilterBtn = styled.button`
-  background: var(--first-color);
-  color: #fff;
-  border: none;
-  padding: 0.6rem 1.25rem;
-  border-radius: 0.6rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-  &:hover {
-    opacity: 0.9;
-  }
 `;
 
 // Modal Styles (for Full Certificate Inspection)
@@ -984,8 +771,6 @@ const cardItemVariants = {
 
 // Main CertificationsShowcase Component
 const CertificationsShowcase = () => {
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [activeModalCert, setActiveModalCert] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
 
@@ -1018,25 +803,7 @@ const CertificationsShowcase = () => {
     }
   };
 
-  // Filtered Certificates Logic
-  const filteredCerts = useMemo(() => {
-    return CERTIFICATES_DATA.filter((cert) => {
-      const matchesCategory =
-        selectedCategory === 'all' || cert.category === selectedCategory;
-
-      const q = searchQuery.toLowerCase().trim();
-      if (!q) return matchesCategory;
-
-      const matchesSearch =
-        cert.title.toLowerCase().includes(q) ||
-        cert.issuer.toLowerCase().includes(q) ||
-        cert.credentialId.toLowerCase().includes(q) ||
-        cert.skills.some((s) => s.toLowerCase().includes(q)) ||
-        cert.description.toLowerCase().includes(q);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [selectedCategory, searchQuery]);
+  const filteredCerts = CERTIFICATES_DATA;
 
   return (
     <ShowcaseContainer>
@@ -1083,54 +850,11 @@ const CertificationsShowcase = () => {
         </MetricItem>
       </MetricsBar>
 
-      {/* Controls: Filter Pills & Search Box */}
-      <ControlsContainer>
-        <CategoryPills role="tablist" aria-label="Certificate Categories">
-          {CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat.id;
-            return (
-              <CategoryBtn
-                key={cat.id}
-                $active={isActive}
-                onClick={() => setSelectedCategory(cat.id)}
-                role="tab"
-                aria-selected={isActive}
-              >
-                {cat.label}
-                <PillCount $active={isActive}>{cat.count}</PillCount>
-              </CategoryBtn>
-            );
-          })}
-        </CategoryPills>
-
-        <SearchBox>
-          <SearchIconWrap>
-            <FaSearch />
-          </SearchIconWrap>
-          <SearchInput
-            type="text"
-            placeholder="Search skills, topics, ID..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label="Search certifications"
-          />
-          {searchQuery && (
-            <ClearSearchBtn
-              onClick={() => setSearchQuery('')}
-              title="Clear search"
-              aria-label="Clear search"
-            >
-              <FaTimes />
-            </ClearSearchBtn>
-          )}
-        </SearchBox>
-      </ControlsContainer>
-
       {/* Cards Grid */}
       <AnimatePresence mode="wait">
         {filteredCerts.length > 0 ? (
           <CardsGrid
-            key={`${selectedCategory}-${searchQuery}`}
+            key="all-certificates"
             variants={containerVariants}
             initial="hidden"
             animate="show"
@@ -1138,45 +862,31 @@ const CertificationsShowcase = () => {
           >
             {filteredCerts.map((cert) => {
               const Icon = cert.icon;
-              const isCopied = copiedId === cert.id;
 
               return (
                 <CardWrapper
                   key={cert.id}
-                  perspective={1000}
-                  glareEnable={true}
-                  glareMaxOpacity={0.16}
-                  glareColor="#ffffff"
-                  glarePosition="all"
-                  glareBorderRadius="1.25rem"
-                  scale={1.02}
-                  tiltMaxAngleX={8}
-                  tiltMaxAngleY={8}
                 >
                   <CertCardContainer
                     variants={cardItemVariants}
-                    $accentColor={cert.theme.accent}
-                    $glowColor={cert.theme.glow}
                   >
-                    {/* Top Crest / Banner */}
-                    <CardBanner $gradient={cert.theme.gradient}>
-                      <CategoryBadge>{cert.categoryLabel}</CategoryBadge>
-                      <VerifiedIndicator>
-                        <PulseDot />
-                        Verified
-                      </VerifiedIndicator>
-                    </CardBanner>
-
-                    {/* 3D Floating Icon Medallion */}
-                    <MedallionWrap>
-                      <MedallionInner $gradient={cert.theme.gradient}>
-                        <Icon />
-                      </MedallionInner>
-                    </MedallionWrap>
-
-                    {/* Main Information */}
                     <CardBody>
-                      <CardTitle $accentColor={cert.theme.accent}>
+                      <CardHeader>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                          <MedallionWrap>
+                            <MedallionInner>
+                              <Icon />
+                            </MedallionInner>
+                          </MedallionWrap>
+                          <CategoryBadge>{cert.categoryLabel}</CategoryBadge>
+                        </div>
+                        <VerifiedIndicator>
+                          <FaCheckCircle aria-hidden="true" />
+                          Verified
+                        </VerifiedIndicator>
+                      </CardHeader>
+
+                      <CardTitle>
                         {cert.title}
                       </CardTitle>
 
@@ -1189,51 +899,24 @@ const CertificationsShowcase = () => {
                         </IssueYear>
                       </IssuerRow>
 
-                      {/* Credential ID Bar with Copy Feature */}
-                      <CredentialBar>
-                        <span>
-                          ID:{' '}
-                          <CredentialIdText>{cert.credentialId}</CredentialIdText>
-                        </span>
-                        <CopyButton
-                          $copied={isCopied}
-                          onClick={(e) => handleCopyId(e, cert)}
-                          title="Copy Credential ID"
-                          aria-label={`Copy Credential ID for ${cert.title}`}
-                        >
-                          {isCopied ? (
-                            <>
-                              <FaCheck /> Copied!
-                            </>
-                          ) : (
-                            <>
-                              <FaCopy /> Copy
-                            </>
-                          )}
-                        </CopyButton>
-                      </CredentialBar>
-
                       <CardDescription>{cert.description}</CardDescription>
 
-                      {/* Key Skills Tags */}
                       <SkillsWrapper>
-                        {cert.skills.map((skill) => (
+                        {cert.skills.slice(0, 3).map((skill) => (
                           <SkillBadge
                             key={skill}
-                            $accentColor={cert.theme.accent}
-                            $badgeBg={cert.theme.badgeBg}
                           >
                             {skill}
                           </SkillBadge>
                         ))}
+                        {cert.skills.length > 3 && (
+                          <SkillBadge>+{cert.skills.length - 3} more</SkillBadge>
+                        )}
                       </SkillsWrapper>
 
-                      {/* Card Action Controls */}
                       <CardActions>
                         <ActionBtn
                           $primary
-                          $accent={cert.theme.accent}
-                          $glow={cert.theme.glow}
                           onClick={() => setActiveModalCert(cert)}
                           aria-label={`Preview Certificate ${cert.title}`}
                         >
@@ -1265,14 +948,6 @@ const CertificationsShowcase = () => {
             <p style={{ color: 'var(--text-color)', margin: 0, fontSize: 'var(--small-font-size)' }}>
               Try searching with different keywords or reset your filters.
             </p>
-            <ResetFilterBtn
-              onClick={() => {
-                setSelectedCategory('all');
-                setSearchQuery('');
-              }}
-            >
-              Reset Filters
-            </ResetFilterBtn>
           </EmptyState>
         )}
       </AnimatePresence>

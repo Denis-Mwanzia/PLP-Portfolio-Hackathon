@@ -1,17 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import {
-  FaHome,
-  FaUser,
-  FaFileAlt,
-  FaBriefcase,
-  FaLaptopCode,
-  FaFolderOpen,
-  FaEnvelope,
-  FaMoon,
-  FaSun,
-  FaTimes,
-  FaTh,
+  FaHome, FaUser, FaFileAlt, FaBriefcase, FaLaptopCode,
+  FaFolderOpen, FaEnvelope, FaMoon, FaSun, FaTimes, FaTh,
 } from 'react-icons/fa';
 import { useTheme } from '../../hooks/useTheme';
 import { throttle } from '../../utils/performance';
@@ -22,63 +13,67 @@ const HeaderContainer = styled.header`
   bottom: 0;
   left: 0;
   z-index: var(--z-fixed);
-  background-color: var(--body-color);
-  box-shadow: ${(p) => (p.$scrolled ? '0 -1px 4px rgba(0, 0, 0, 0.15)' : 'none')};
-  transition: all 0.4s ease;
+  background: var(--body-color);
+  box-shadow: ${(p) => p.$scrolled ? '0 -1px 4px rgba(0,0,0,.15)' : 'none'};
 
   @media screen and (min-width: 768px) {
     top: 0;
     bottom: initial;
-    padding: 0 1rem;
-    box-shadow: ${(p) => (p.$scrolled ? '0 -1px 10px rgba(0, 0, 0, 0.15)' : 'none')};
+    box-shadow: ${(p) => p.$scrolled ? '0 1px 4px rgba(0,0,0,.15)' : 'none'};
   }
 `;
 
 const Nav = styled.nav`
-  max-width: 1140px;
-  width: 100%;
+  max-width: 968px;
   height: var(--header-height);
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin: 0 auto;
-  padding: 0 1rem;
+  column-gap: 1rem;
+  padding: 0 1.5rem;
 
   @media screen and (min-width: 768px) {
     height: calc(var(--header-height) + 1.5rem);
-    padding: 0 1.5rem;
+  }
+
+  @media screen and (min-width: 1024px) {
+    max-width: 1140px;
   }
 `;
 
 const Logo = styled.a`
   color: var(--title-color);
-  font-weight: var(--font-medium);
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: var(--font-semi-bold);
+  letter-spacing: -0.035em;
 
-  &:hover {
-    color: var(--first-color);
+  &:hover { color: var(--first-color); }
+
+  &::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.2rem;
+    background: var(--accent-gradient);
+    transform: rotate(45deg);
   }
 `;
 
 const NavMenu = styled.div`
   @media screen and (max-width: 767px) {
     position: fixed;
-    bottom: ${(p) => (p.$show ? '0' : '-100%')};
+    bottom: ${(p) => p.$show ? '0' : '-100%'};
     left: 0;
     width: 100%;
-    background-color: var(--body-color);
-    padding: 2rem 1rem 3.5rem;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    background: var(--body-color);
+    padding: 2rem 1.5rem 4rem;
+    box-shadow: 0 -1px 4px rgba(0,0,0,.15);
     border-radius: 1.5rem 1.5rem 0 0;
-    border-top: 1px solid var(--surface-outline);
-    transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: var(--z-fixed);
-  }
-
-  @media screen and (min-width: 768px) {
-    margin-left: auto;
+    transition: 0.3s;
   }
 `;
 
@@ -86,42 +81,51 @@ const NavList = styled.ul`
   @media screen and (max-width: 767px) {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem 0.5rem;
+    gap: 2rem 1rem;
   }
-
   @media screen and (min-width: 768px) {
     display: flex;
-    column-gap: 1.5rem;
-  }
-
-  @media screen and (min-width: 1024px) {
     column-gap: 2rem;
   }
 `;
 
-const NavItem = styled.li``;
-
 const NavLink = styled.a`
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-size: var(--small-font-size);
   color: var(--title-color);
   font-weight: var(--font-medium);
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 
-  &:hover,
-  &.active-link {
-    color: var(--first-color);
+  &:hover, &.active-link { color: var(--first-color); }
+
+  @media screen and (min-width: 768px) {
+    padding: 0.55rem 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0.15rem;
+      width: 0.45rem;
+      height: 0.15rem;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      transform: translateX(-50%) scaleX(0);
+      transition: transform 0.2s ease;
+    }
+
+    &.active-link::after {
+      transform: translateX(-50%) scaleX(1);
+    }
   }
 
   svg {
     font-size: 1.2rem;
     margin-bottom: 0.25rem;
-
-    @media screen and (min-width: 768px) {
-      display: none;
-    }
+    @media screen and (min-width: 768px) { display: none; }
   }
 `;
 
@@ -129,69 +133,30 @@ const NavBtns = styled.div`
   display: flex;
   align-items: center;
   column-gap: 1rem;
-
-  @media screen and (min-width: 768px) {
-    margin-left: 1.5rem;
-  }
-
-  @media screen and (min-width: 1024px) {
-    margin-left: 2rem;
-  }
 `;
 
-const ChangeThemeBtn = styled.button`
-  font-size: 1.25rem;
-  color: var(--title-color);
-  background: none;
-  border: none;
-  cursor: pointer;
+const IconButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.3s ease, transform 0.3s ease;
-
-  &:hover {
-    color: var(--first-color);
-    transform: rotate(15deg);
-  }
-`;
-
-const NavToggleBtn = styled.button`
-  font-size: 1.1rem;
-  cursor: pointer;
-  color: var(--title-color);
-  background: none;
   border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: none;
+  color: var(--title-color);
+  font-size: 1.2rem;
+  cursor: pointer;
 
-  &:hover {
-    color: var(--first-color);
-  }
-
-  @media screen and (min-width: 768px) {
-    display: none;
-  }
+  &:hover { color: var(--first-color); }
 `;
 
-const NavCloseBtn = styled.button`
+const NavClose = styled(IconButton)`
   position: absolute;
   right: 1.3rem;
   bottom: 0.5rem;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: var(--first-color);
-  background: none;
-  border: none;
+  @media screen and (min-width: 768px) { display: none; }
+`;
 
-  &:hover {
-    color: var(--first-color-alt);
-  }
-
-  @media screen and (min-width: 768px) {
-    display: none;
-  }
+const NavToggle = styled(IconButton)`
+  @media screen and (min-width: 768px) { display: none; }
 `;
 
 const NAV_ITEMS = [
@@ -200,7 +165,7 @@ const NAV_ITEMS = [
   { id: 'skills', label: 'Skills', icon: FaFileAlt, target: 'skills' },
   { id: 'qualification', label: 'Qualification', icon: FaBriefcase, target: 'qualification' },
   { id: 'services', label: 'Services', icon: FaLaptopCode, target: 'services' },
-  { id: 'portfolio', label: 'Projects', icon: FaFolderOpen, target: 'projects' },
+  { id: 'portfolio', label: 'Portfolio', icon: FaFolderOpen, target: 'projects' },
   { id: 'contact', label: 'Contact', icon: FaEnvelope, target: 'contact' },
 ];
 
@@ -212,100 +177,77 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
-
-      const sections = NAV_ITEMS
-        .map((item) => document.getElementById(item.target))
-        .filter(Boolean);
-
-      const scrollPosition = window.pageYOffset + 200;
-
-      for (const section of sections) {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-
-        if (
-          scrollPosition >= sectionTop &&
-          scrollPosition < sectionTop + sectionHeight
-        ) {
-          const item = NAV_ITEMS.find((n) => n.target === section.id);
-          if (item) setActiveSection(item.id);
+      setScrolled(window.scrollY >= 80);
+      const position = window.scrollY + 200;
+      for (const item of NAV_ITEMS) {
+        const section = document.getElementById(item.target);
+        if (section && position >= section.offsetTop && position < section.offsetTop + section.clientHeight) {
+          setActiveSection(item.id);
           break;
         }
       }
     };
-
-    const throttledScroll = throttle(handleScroll, 100);
+    const throttled = throttle(handleScroll, 100);
     handleScroll();
-    window.addEventListener('scroll', throttledScroll, { passive: true });
-    return () => window.removeEventListener('scroll', throttledScroll);
+    window.addEventListener('scroll', throttled, { passive: true });
+    return () => window.removeEventListener('scroll', throttled);
   }, []);
 
-  const handleNavClick = (e, targetId) => {
-    e.preventDefault();
+  useEffect(() => {
+    if (!showMenu) return;
+    const close = (event) => event.key === 'Escape' && setShowMenu(false);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [showMenu]);
+
+  const navigate = (event, target) => {
+    event.preventDefault();
     setShowMenu(false);
-    const element = document.getElementById(targetId);
-    if (element) {
-      const headerHeight = window.innerWidth >= 768 ? 60 : 0;
-      const targetPosition = element.offsetTop - headerHeight;
-      window.scrollTo({
-        top: targetPosition < 0 ? 0 : targetPosition,
-        behavior: 'smooth',
-      });
-    }
+    window.history.pushState(null, '', `#${target}`);
+    requestAnimationFrame(() => {
+      const element = document.getElementById(target);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   };
 
   return (
     <HeaderContainer id="header" $scrolled={scrolled}>
       <Nav>
-        <Logo href="#home" onClick={(e) => handleNavClick(e, 'home')}>
-          Denis
-        </Logo>
+        <Logo href="#home" onClick={(event) => navigate(event, 'home')}>Denis</Logo>
 
-        <NavMenu $show={showMenu}>
+        <NavMenu id="primary-navigation" $show={showMenu}>
           <NavList>
             {NAV_ITEMS.map((item) => {
-              const IconComponent = item.icon;
-              const isActive = activeSection === item.id;
+              const Icon = item.icon;
               return (
-                <NavItem key={item.id}>
+                <li key={item.id}>
                   <NavLink
                     href={`#${item.target}`}
-                    className={isActive ? 'active-link' : ''}
-                    aria-current={isActive ? 'location' : undefined}
-                    onClick={(e) => handleNavClick(e, item.target)}
+                    className={activeSection === item.id ? 'active-link' : ''}
+                    aria-current={activeSection === item.id ? 'location' : undefined}
+                    onClick={(event) => navigate(event, item.target)}
                   >
-                    <IconComponent />
+                    <Icon />
                     {item.label}
                   </NavLink>
-                </NavItem>
+                </li>
               );
             })}
           </NavList>
-          <NavCloseBtn
-            onClick={() => setShowMenu(false)}
-            aria-label="Close navigation"
-          >
+          <NavClose type="button" onClick={() => setShowMenu(false)} aria-label="Close navigation">
             <FaTimes />
-          </NavCloseBtn>
+          </NavClose>
         </NavMenu>
 
         <NavBtns>
-          <ChangeThemeBtn
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-          >
+          <IconButton type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
             {theme === 'light' ? <FaMoon /> : <FaSun />}
-          </ChangeThemeBtn>
-
-          <NavToggleBtn
-            onClick={() => setShowMenu(true)}
-            aria-label="Open navigation"
-            aria-expanded={showMenu}
-          >
+          </IconButton>
+          <NavToggle type="button" onClick={() => setShowMenu(true)} aria-label="Open navigation" aria-expanded={showMenu}>
             <FaTh />
-          </NavToggleBtn>
+          </NavToggle>
         </NavBtns>
       </Nav>
     </HeaderContainer>

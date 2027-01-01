@@ -5,84 +5,84 @@ import { FaDownload, FaAward, FaBriefcase, FaGraduationCap } from 'react-icons/f
 import { PERSONAL_INFO } from '../../utils/constants';
 
 const AboutSection = styled.section`
-  padding: 3rem 0 4rem;
-
-  @media screen and (min-width: 768px) {
-    padding: 6rem 0 3rem;
-  }
+  padding: 2rem 0 4rem;
 `;
 
 const AboutContainer = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
   align-items: center;
 
   @media screen and (min-width: 768px) {
-    grid-template-columns: 0.9fr 1.1fr;
-    column-gap: 3.5rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
   }
 `;
 
 const TiltWrapper = styled(Tilt)`
   justify-self: center;
-  width: 100%;
-  max-width: 280px;
+  width: min(100%, 260px);
   display: flex;
   justify-content: center;
 
   @media screen and (min-width: 768px) {
-    max-width: 320px;
+    width: min(100%, 320px);
   }
 `;
 
 const AboutImg = styled.img`
   width: 100%;
-  max-width: 260px;
-  height: auto;
-  border-radius: 1rem;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-  border: 4px solid var(--container-color);
-
-  @media screen and (min-width: 768px) {
-    max-width: 320px;
-  }
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 `;
 
 const AboutData = styled.div`
   width: 100%;
+  min-width: 0;
 `;
 
 const AboutDescription = styled.p`
   text-align: center;
   margin-bottom: var(--mb-2);
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--text-color);
   font-size: var(--normal-font-size);
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
 
   @media screen and (min-width: 768px) {
     text-align: initial;
+    margin-left: 0;
+    margin-right: 0;
   }
 `;
 
 const AboutInfo = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
+  gap: 0.25rem;
   margin-bottom: var(--mb-2);
 
   @media screen and (min-width: 480px) {
     gap: 1rem;
   }
+
+  @media screen and (min-width: 768px) {
+    gap: 0.5rem;
+  }
 `;
 
 const AboutInfoBox = styled.div`
   text-align: center;
-  background: var(--container-color);
-  border: 1px solid var(--surface-outline);
-  border-radius: 0.75rem;
-  padding: 0.75rem 0.35rem;
-  box-shadow: var(--shadow-light);
+  min-width: 0;
+  padding: 0.75rem 0.25rem;
   transition: all 0.3s ease;
 
   @media screen and (min-width: 480px) {
@@ -90,9 +90,7 @@ const AboutInfoBox = styled.div`
   }
 
   &:hover {
-    border-color: var(--first-color);
     transform: translateY(-4px);
-    box-shadow: var(--shadow-glow);
   }
 `;
 
@@ -110,7 +108,7 @@ const AboutInfoTitle = styled.span`
 `;
 
 const AboutInfoName = styled.span`
-  font-size: clamp(0.65rem, 1.5vw + 0.25rem, 0.75rem);
+  font-size: clamp(0.68rem, 1.2vw + 0.25rem, 0.75rem);
   color: var(--text-color-light);
   display: block;
   font-weight: var(--font-medium);
@@ -141,20 +139,24 @@ const About = () => {
 
         <AboutData>
           <AboutDescription>
-            Dedicated Full-Stack Web Developer & IT Specialist based in Kenya, with a Bachelor's degree in Information Technology from Kabarak University and specialized training in the MERN stack through Power Learn Project Academy. Passionate about engineering fast, resilient, and human-centric software solutions.
+            I am a full-stack developer and IT specialist with a Bachelor of Science
+            in Information Technology, MERN training through Power Learn Project,
+            and hands-on experience across software, AI and network infrastructure.
+            I build practical products with a strong bias toward usability,
+            maintainability and measurable outcomes.
           </AboutDescription>
 
           <AboutInfo>
             <AboutInfoBox>
               <InfoIcon><FaBriefcase /></InfoIcon>
-              <AboutInfoTitle>02+</AboutInfoTitle>
-              <AboutInfoName>Years <br /> Experience</AboutInfoName>
+              <AboutInfoTitle>Since 2023</AboutInfoTitle>
+              <AboutInfoName>Professional <br /> Experience</AboutInfoName>
             </AboutInfoBox>
 
             <AboutInfoBox>
               <InfoIcon><FaAward /></InfoIcon>
-              <AboutInfoTitle>12+</AboutInfoTitle>
-              <AboutInfoName>Completed <br /> Projects</AboutInfoName>
+              <AboutInfoTitle>5</AboutInfoTitle>
+              <AboutInfoName>Selected <br /> Projects</AboutInfoName>
             </AboutInfoBox>
 
             <AboutInfoBox>

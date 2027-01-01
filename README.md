@@ -1,269 +1,115 @@
-# 🚀 Denis Mwanzia - Portfolio Website
+# Denis Mwanzia — Developer Portfolio
 
-A modern, responsive portfolio website built with React, showcasing my skills, projects, and experience as a Full-Stack Developer and IT Specialist.
+**Live site:** [denismwanzia.netlify.app](https://denismwanzia.netlify.app)
 
-## 🌟 Live Demo
+This repository contains the source code for my personal portfolio. I built it to introduce my work in full-stack development, practical AI, and IT/networking; show selected projects and qualifications; and make it easy to contact me.
 
-- **Production URL**: <https://denismwanzia.netlify.app/>
-- **Latest Deploy Preview**: <https://denismwanzia.netlify.app/>
+The site is a responsive, single-page React application. It is built with Vite and deployed as a static site on Netlify. Project, skill, and profile content is kept separate from most of the presentation code so I can update the portfolio without rebuilding its section layouts.
 
-## ✨ Feature Highlights
+## What visitors can explore
 
-### 🎨 Modern, Animated Interface
+The page is organized into these sections:
 
-- **Responsive layout** that adapts seamlessly to mobile, tablet, and desktop viewports
-- **Hero experience** with animated background layers, spotlight effect, and refined copy
-- **Animated tech marquee** to showcase the primary stack in motion
-- **Capabilities section** that introduces competency pillars with staggered animations
-- **Scroll progress indicator** and section dividers to guide reading flow
+1. **Hero** — introduction, profile image, social links, and a contact call to action.
+2. **About** — background, selected career facts, and a downloadable CV.
+3. **Skills** — expandable groups for frontend, backend, networking/IT, and tools.
+4. **Qualification** — Education, Work, and Certifications tabs. Certificate cards can open a PDF preview, show credential details, and download the certificate.
+5. **Services** — frontend engineering, backend/API, and networking/IT summaries with detail dialogs.
+6. **Portfolio** — a project carousel with descriptions, outcomes, screenshots, technologies, and demo or source links. It supports arrow controls and swipe/drag navigation.
+7. **Project callout and Contact** — a final invitation to get in touch, contact details, copy controls, and a message form.
 
-### 🌙 Theming & UX
+Other interface details include responsive navigation, a light/dark theme preference saved in local storage, scroll progress and scroll-to-top controls, and motion that respects the visitor's reduced-motion preference. The page also includes a skip link, visible keyboard focus, accessible dialog labels, and form success/error feedback.
 
-- **Light/Dark mode** support with theme persistence via local storage
-- **Mobile theme toggle** surfaced inside the hamburger drawer
-- **Accessible navigation** with focus management, keyboard traps, and skip-friendly interactions
-- **Optimized project detail modals** with keyboard/ESC handling, background scroll lock, and improved contrast
+## Projects in the portfolio
 
-### 🗂 Resume & Credentials
+The current showcase contains:
 
-- Interactive **resume tabs** (Education, Certifications, Skills, Experience)
-- Embedded **certificate viewer** with download actions for PLP MERN and ICT Authority graduate awards
-- Dedicated **Capabilities** grid summarising core strengths across delivery, backend, and frontend
+- **Kitui Reforest AI** — AI-assisted tree recommendations and a restoration map with GIS, NDVI, weather, and planting records.
+- **Tuko Maji** — a MERN application for reporting, verifying, assigning, and tracking water repairs.
+- **Sentiment Analysis of Customer Reviews** — a comparison of Naive Bayes and SVM models for classifying customer feedback.
+- **Mwananchi E-store** — a Django and MySQL online store connected to the customer-review sentiment project.
+- **This portfolio** — this React and Vite website.
 
-### 🛠 Technical Features
+The project entries include the work's context, my role, approach, outcome, date, technologies, and available links.
 
-- **React 18** with functional components and hooks
-- **Vite** tooling for instant dev server, HMR, and optimized production builds
-- **Styled Components** for scoped styling and theme-aware variants
-- **Framer Motion** for animation choreography
-- **React Helmet Async** for SEO-friendly metadata and structured data
-- **Custom hooks** for scroll position, intersection observers, and local storage helpers
-- **Lazy image loading** and progressive enhancement for assets
+## Technology and architecture
 
-### 📱 Responsive Sections
+- **UI:** React 18, Styled Components, and global CSS design tokens.
+- **Build and local server:** Vite 5.
+- **Motion and interaction:** Framer Motion and React Icons.
+- **Metadata:** React Helmet Async, including page/social metadata and Person structured data.
+- **Static hosting:** Netlify.
+- **Image processing:** Sharp, used by the optional asset optimization script.
 
-- **Hero**, **About**, **Capabilities**, **Resume**, **Projects**, **Contact**, and **Footer** – each tuned for various breakpoints
-- **Filterable Projects** section with category chips and quick-view drawer
-- **Contact form** powered by Formspree with validation states
+`src/App.jsx` composes the page from section components. `src/components/sections/` contains the portfolio sections, while reusable page-level UI such as scroll progress and scroll-to-top controls lives in `src/components/ui/`. Theme state is provided by `src/context/ThemeContext.jsx`. Static images, the resume, and certificate PDFs are served from `public/assets/`.
 
-### ♿ Accessibility
+There is no application API or database in this repository. The contact form submits to Formspree, and the portfolio's PDFs and images are static assets.
 
-- ARIA labels on interactive controls
-- Focus trapping within dialogs
-- Keyboard navigable menus and overlays
-- Respect for reduced-motion user preferences
+## Run locally
 
-## 🚀 Getting Started
+### Requirements
 
-### Prerequisites
+- Node.js 20.9 or newer (required by the installed Sharp version)
+- npm
 
-- Node.js (v18 or higher recommended)
-- npm (ships with Node) or yarn
-
-### Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/Denis-Mwanzia/PLP-Portfolio-Hackathon.git
-   cd PLP-Portfolio-Hackathon
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. **Start the development server**
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-   The Vite dev server defaults to <http://localhost:5173>. Pass `--host` if you need LAN access:
-
-   ```bash
-   npm run dev -- --host
-   ```
-
-4. **Build for production**
-
-   ```bash
-   npm run build
-   # or
-   yarn build
-   ```
-
-   Compiled assets land in the `dist/` directory. Preview the production build locally with:
-
-   ```bash
-   npm run preview
-   ```
-
-### Optional: Deploy with Netlify CLI
+Install dependencies and start the Vite development server:
 
 ```bash
-netlify deploy --dir=dist      # staging deploy
-netlify deploy --dir=dist --prod
+npm install
+npm run dev
 ```
 
-## 📁 Project Structure
+Open `http://localhost:3000`.
 
-```
-src/
-├── components/          # React components
-│   ├── Header.js          # Sticky navigation + theme toggle
-│   ├── Hero.js            # Animated hero section
-│   ├── About.js           # Bio + tech marquee
-│   ├── Capabilities.js    # Capability cards
-│   ├── Resume.js          # Resume tabs + certificate viewer
-│   ├── Projects.js        # Project grid & modal
-│   ├── Contact.js         # Formspree-powered contact form
-│   ├── Footer.js          # Footer links
-│   ├── SectionDivider.js  # SVG wave divider
-│   ├── ScrollProgress.js  # Top progress bar
-│   └── ScrollToTop.js     # Scroll-to-top button
-├── context/            # React context
-│   └── ThemeContext.js    # Theme provider + persistence
-├── hooks/              # Custom React hooks
-│   ├── useScrollPosition.js
-│   ├── useIntersectionObserver.js
-│   └── useLocalStorage.js
-├── utils/              # Utility functions
-│   ├── animations.js      # Animation variants
-│   └── constants.js       # App constants and data
-├── App.js                 # Root layout + section ordering
-├── main.jsx               # Application entry point
-└── index.css              # Global styles & CSS variables
+## Build and preview
+
+Create a production build and serve it locally:
+
+```bash
+npm run build
+npm run preview
 ```
 
-## 🎨 Customization
+Vite writes the static production site to `dist/`; the preview server uses port `4173`.
 
-### Personal Information
+## Deploy
 
-Update your personal information in `src/utils/constants.js`:
+The root `netlify.toml` configures Netlify to:
 
-```javascript
-export const PERSONAL_INFO = {
-  name: 'Your Name',
-  title: 'Your Title',
-  email: 'your.email@example.com',
-  phone: '+1234567890',
-  location: 'Your Location',
-  // ... other details
-};
+- use Node.js 20;
+- run `npm run build`;
+- publish `dist/`;
+- route page requests back to the single-page app; and
+- set security headers and long-lived caching for `/assets/*`.
+
+Connect this repository to Netlify to deploy using that configuration.
+
+The canonical URL and SEO metadata use `VITE_SITE_URL` when it is set. If unset, the site falls back to `https://denismwanzia.netlify.app`. Set `VITE_SITE_URL` to the public site URL in the build environment if deploying to a different domain. Values prefixed with `VITE_` are included in browser code; do not put secrets in them.
+
+## Updating the portfolio
+
+- **Profile, social links, and project entries:** `src/utils/constants.js`
+- **Skills:** `skillGroups` in `src/components/sections/Skills.jsx`
+- **Certificate titles, issuers, dates, credential IDs, skills, and PDF paths:** `CERTIFICATES_DATA` in `src/components/sections/CertificationsShowcase.jsx`
+- **Section content and behavior:** `src/components/sections/`
+- **Global colors, typography, and responsive styles:** `src/index.css`
+- **Theme initialization and persistence:** `src/context/ThemeContext.jsx`
+- **Contact form endpoint:** `src/components/sections/Contact.jsx`. The current form uses Formspree; update the endpoint if adapting the site for another owner.
+- **Profile/project images, resume, favicon, and social preview:** `public/`
+- **Certificate PDFs:** `public/assets/certificates/`
+
+Static asset paths are referenced from the site root, for example `/assets/resume.pdf`.
+
+## Optimize image assets
+
+Run:
+
+```bash
+npm run optimize:assets
 ```
 
-### Projects
+The script in `scripts/optimize-assets.mjs` uses Sharp to resize and recompress the configured images in `public/assets/` and regenerates `public/assets/og-image.jpg`. **It replaces the configured source images in place**, so back them up first if the originals need to be preserved.
 
-Add your projects in the `PROJECTS_DATA` array in `src/utils/constants.js`:
+## Tests
 
-```javascript
-export const PROJECTS_DATA = [
-  {
-    id: 'project1',
-    title: 'Your Project Title',
-    category: 'frontend', // or 'backend', 'fullstack', 'ai'
-    description: 'Project description...',
-    image: '/assets/project-image.jpg',
-    github: 'https://github.com/yourusername/project',
-    live: 'https://your-project-demo.com',
-    date: 'January 2025',
-    technologies: ['React', 'Node.js', 'MongoDB']
-  }
-];
-```
-
-### Styling
-
-Global styles and theme tokens live in `src/index.css`. Update CSS custom properties to adjust the palette:
-
-```css
-:root {
-  --primary-blue: #3a7bd5;
-  --secondary-blue: #00d2ff;
-  /* ... other color variables */
-}
-```
-
-## 🛠️ Technologies Used
-
-### Frontend
-
-- **React 18** - UI library
-- **Vite** - Dev server & bundler
-- **Styled Components** - CSS-in-JS styling
-- **Framer Motion** - Animation library
-- **React Icons** - Icon library
-- **React Helmet Async** - SEO management
-- **Tailwind (optional)** - Utility classes (configured, opt-in)
-
-### Development Tools
-
-- **ESLint & Prettier** - Consistent formatting and linting
-- **Netlify CLI** - Continuous deployment and preview
-- **GitHub Actions (optional)** - CI/CD hooks
-
-### Deployment
-
-- **Netlify** - Hosting platform
-- **GitHub** - Version control
-
-## 📱 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## 🚀 Performance Features
-
-- **Lazy Loading**: Images load as they come into view
-- **Code Splitting**: Automatic via Vite & React
-- **Optimized Images**: Compressed and optimized images
-- **Minified CSS/JS**: Production builds are minified
-- **Caching**: Proper cache headers for static assets
-
-## 📈 SEO Features
-
-- **Meta Tags**: Comprehensive meta tags for social sharing
-- **Open Graph**: Facebook and Twitter card support
-- **Structured Data**: JSON-LD structured data
-- **Sitemap**: XML sitemap for search engines
-- **Robots.txt**: Search engine crawling instructions
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 📞 Contact
-
-- **Email**: <denismunyoki5657@gmail.com>
-- **Phone**: +254110433220
-- **LinkedIn**: [Denis Mwanzia](https://www.linkedin.com/in/denis-mwanzia)
-- **GitHub**: [Denis-Mwanzia](https://github.com/Denis-Mwanzia)
-
-## 🙏 Acknowledgments
-
-- Design inspiration from modern portfolio websites
-- Icons from React Icons
-- Animations powered by Framer Motion
-- Hosted on Netlify
-
----
-
-⭐ **Star this repository if you found it helpful!**
+No automated test suite is configured yet. The current `npm test` script prints a notice and exits successfully; it does not run tests.

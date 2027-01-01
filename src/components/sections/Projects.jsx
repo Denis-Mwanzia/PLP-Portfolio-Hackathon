@@ -1,403 +1,286 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaTimes, FaArrowRight } from 'react-icons/fa';
-import { PROJECTS_DATA, PROJECT_FILTERS } from '../../utils/constants';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
+import { PROJECTS_DATA } from '../../utils/constants';
 
 const PortfolioSection = styled.section`
-  padding: 2rem 0 4rem;
+  padding: 3.5rem 0 4.5rem;
 
   @media screen and (min-width: 768px) {
-    padding: 6rem 0 2rem;
-  }
-`;
-
-const FilterContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-
-  @media screen and (min-width: 480px) {
-    gap: 0.75rem;
-    margin-bottom: 2.5rem;
-  }
-`;
-
-const FilterBtn = styled.button`
-  background-color: transparent;
-  color: var(--title-color);
-  padding: 0.45rem 0.85rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--surface-outline);
-  font-size: var(--small-font-size);
-  font-weight: var(--font-medium);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-
-  @media screen and (min-width: 480px) {
-    padding: 0.5rem 1rem;
-  }
-
-  &:hover,
-  &.active {
-    background-color: var(--first-color);
-    color: #fff;
-    border-color: var(--first-color);
+    padding: 7.5rem 0 3.5rem;
   }
 `;
 
 const PortfolioContainer = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  width: 100%;
-
-  @media screen and (min-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
 
   @media screen and (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    max-width: 900px;
   }
 `;
 
-const PortfolioCard = styled(motion.div)`
-  background-color: var(--container-color);
-  border-radius: 0.75rem;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
+const Slide = styled(motion.article)`
+  display: grid;
+  gap: 1.5rem;
+  touch-action: pan-y;
+
+  @media screen and (min-width: 568px) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+  }
+`;
+
+const ProjectImage = styled.img`
+  width: 265px;
+  max-width: 100%;
   border: 1px solid var(--surface-outline);
+  border-radius: 0.85rem;
+  background: var(--container-color);
+  box-shadow: 0 16px 36px var(--shadow-light);
+  justify-self: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px var(--shadow-medium);
-    border-color: var(--first-color);
+  ${Slide}:hover & {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  @media screen and (min-width: 568px) {
+    width: 100%;
   }
 `;
 
-const PortfolioImg = styled.img`
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-`;
+const ProjectData = styled.div``;
 
-const PortfolioContent = styled.div`
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-`;
-
-const PortfolioTitle = styled.h3`
-  font-size: var(--h3-font-size);
-  margin-bottom: 0.5rem;
-  color: var(--title-color);
-`;
-
-const PortfolioDescription = styled.p`
+const ProjectIndex = styled.span`
+  display: inline-block;
+  margin-bottom: var(--mb-0-75);
+  color: var(--first-color);
   font-size: var(--small-font-size);
-  color: var(--text-color);
-  margin-bottom: 1rem;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.08em;
 `;
 
-const PortfolioTechs = styled.div`
+const ProjectTitle = styled.h3`
+  font-size: var(--h3-font-size);
+  margin-bottom: var(--mb-0-75);
+`;
+
+const ProjectResult = styled.p`
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 0 var(--mb-1);
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--first-color);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--container-color);
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  line-height: 1.45;
+
+  span {
+    color: var(--first-color);
+    font-size: var(--smaller-font-size);
+    font-weight: var(--font-semi-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+`;
+
+const ProjectDescription = styled.p`
+  margin-bottom: var(--mb-1-5);
+  line-height: 1.6;
+`;
+
+const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-  margin-top: auto;
-`;
-
-const TechTag = styled.span`
-  font-size: var(--smaller-font-size);
-  background-color: var(--first-color-lighter);
-  color: var(--first-color-alt);
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.25rem;
-  font-weight: var(--font-medium);
-
-  html[data-theme='dark'] & {
-    background-color: hsl(var(--hue-color), 30%, 22%);
-    color: var(--first-color);
-  }
+  gap: 0.75rem;
+  margin-bottom: var(--mb-1);
 `;
 
 const PortfolioFooter = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-`;
-
-const DemoBtn = styled.button`
-  background: none;
-  border: none;
-  color: var(--first-color);
-  font-size: var(--small-font-size);
-  font-weight: var(--font-medium);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--first-color-alt);
-  }
+  gap: 1rem;
 `;
 
 const IconLink = styled.a`
-  font-size: 1.1rem;
-  color: var(--title-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.3s ease;
+  width: 36px;
+  height: 36px;
+  color: var(--title-color);
 
-  &:hover {
-    color: var(--first-color);
-  }
+  &:hover { color: var(--first-color); }
 `;
 
-const ModalOverlay = styled(motion.div)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
+const Controls = styled.div`
   display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+`;
+
+const ArrowButton = styled.button`
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
-  z-index: var(--z-modal);
-`;
-
-const ModalBox = styled(motion.div)`
-  position: relative;
-  background-color: var(--container-color);
-  border: 1px solid var(--surface-outline);
-  border-radius: 1rem;
-  max-width: 650px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 1.25rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-
-  @media screen and (min-width: 568px) {
-    padding: 2rem;
-  }
-`;
-
-const ModalCloseBtn = styled.button`
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-size: 1.5rem;
-  color: var(--first-color);
-  background: none;
   border: none;
+  border-radius: 50%;
+  background: var(--container-color);
+  color: var(--first-color);
+  box-shadow: 0 4px 12px var(--shadow-medium);
   cursor: pointer;
 
-  &:hover {
-    color: var(--first-color-alt);
-  }
+  &:hover { background: var(--first-color); color: #fff; }
 `;
 
-const ModalImg = styled.img`
-  width: 100%;
-  max-height: 250px;
-  object-fit: cover;
-  border-radius: 0.35rem;
-  margin-bottom: 1rem;
-`;
-
-const ModalTitle = styled.h3`
-  font-size: var(--h2-font-size);
-  color: var(--title-color);
-  margin-bottom: 0.5rem;
-`;
-
-const ModalText = styled.p`
-  font-size: var(--normal-font-size);
-  color: var(--text-color);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-`;
-
-const ModalActions = styled.div`
+const ProjectDots = styled.div`
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
 `;
+
+const Dot = styled.button`
+  width: ${(p) => p.$active ? '0.75rem' : '0.5rem'};
+  height: ${(p) => p.$active ? '0.75rem' : '0.5rem'};
+  border: none;
+  border-radius: 50%;
+  background: ${(p) => p.$active ? 'var(--first-color)' : 'var(--text-color-light)'};
+  cursor: pointer;
+  transition: 0.3s;
+`;
+
+const slideVariants = {
+  enter: (direction) => ({ opacity: 0, x: direction * 36 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction) => ({ opacity: 0, x: direction * -36 }),
+};
 
 const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const prefersReducedMotion = useReducedMotion();
+  const project = PROJECTS_DATA[activeIndex];
 
-  useEffect(() => {
-    if (!selectedProject) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [selectedProject]);
+  const goToProject = (nextIndex, directionHint) => {
+    if (nextIndex === activeIndex) return;
+    const forwardDistance = (nextIndex - activeIndex + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+    const backwardDistance = (activeIndex - nextIndex + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+    setDirection(directionHint || (forwardDistance <= backwardDistance ? 1 : -1));
+    setActiveIndex(nextIndex);
+  };
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'all') return PROJECTS_DATA;
-    return PROJECTS_DATA.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
+  const showPrevious = () => {
+    goToProject((activeIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length, -1);
+  };
+
+  const showNext = () => {
+    goToProject((activeIndex + 1) % PROJECTS_DATA.length, 1);
+  };
+
+  const handleDragEnd = (_, info) => {
+    if (Math.abs(info.offset.x) < 60 && Math.abs(info.velocity.x) < 500) return;
+    if (info.offset.x < 0 || info.velocity.x < -500) showNext();
+    else showPrevious();
+  };
 
   return (
     <PortfolioSection id="projects" className="section">
-      <div id="portfolio" />
-      <h2 className="section__title">Projects</h2>
-      <span className="section__subtitle">Most recent work & technical builds</span>
+      <h2 className="section__title">Portfolio</h2>
+      <span className="section__subtitle">Most recent work</span>
 
-      <div className="container">
-        <FilterContainer>
-          {PROJECT_FILTERS.map((f) => (
-            <FilterBtn
-              key={f.id}
-              className={activeFilter === f.id ? 'active' : ''}
-              onClick={() => setActiveFilter(f.id)}
-            >
-              {f.label}
-            </FilterBtn>
-          ))}
-        </FilterContainer>
-
-        <PortfolioContainer>
-          {filteredProjects.map((project) => (
-            <PortfolioCard
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              layout
-            >
-              <PortfolioImg src={project.image} alt={project.title} />
-              <PortfolioContent>
-                <PortfolioTitle>{project.title}</PortfolioTitle>
-                <PortfolioDescription>{project.description}</PortfolioDescription>
-
-                <PortfolioTechs>
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <TechTag key={tech}>{tech}</TechTag>
-                  ))}
-                </PortfolioTechs>
-
-                <PortfolioFooter>
-                  <DemoBtn onClick={(e) => { e.stopPropagation(); setSelectedProject(project); }}>
-                    Details <FaArrowRight />
-                  </DemoBtn>
-
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <IconLink
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      title="GitHub Repository"
-                      aria-label={`${project.title} GitHub repository`}
-                    >
-                      <FaGithub />
-                    </IconLink>
-                    {project.live && (
-                      <IconLink
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        title="Live Demo"
-                        aria-label={`${project.title} live demo`}
-                      >
-                        <FaExternalLinkAlt style={{ fontSize: '0.9rem' }} />
-                      </IconLink>
-                    )}
-                  </div>
-                </PortfolioFooter>
-              </PortfolioContent>
-            </PortfolioCard>
-          ))}
-        </PortfolioContainer>
-      </div>
-
-      <AnimatePresence>
-        {selectedProject && (
-          <ModalOverlay
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
+      <PortfolioContainer className="container">
+        <AnimatePresence mode="wait">
+          <Slide
+            key={project.id}
+            custom={direction}
+            variants={slideVariants}
+            initial={prefersReducedMotion ? false : 'enter'}
+            animate="center"
+            exit={prefersReducedMotion ? undefined : 'exit'}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: 'easeOut' }}
+            drag={prefersReducedMotion ? false : 'x'}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.15}
+            dragMomentum={false}
+            onDragEnd={handleDragEnd}
+            aria-label={`Project ${activeIndex + 1} of ${PROJECTS_DATA.length}: ${project.title}`}
           >
-            <ModalBox
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <ModalCloseBtn
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-              >
-                <FaTimes />
-              </ModalCloseBtn>
-              <ModalImg src={selectedProject.image} alt={selectedProject.title} />
-              <ModalTitle id="project-modal-title">{selectedProject.title}</ModalTitle>
-              <ModalText>{selectedProject.description}</ModalText>
+            <ProjectImage src={project.image} alt={project.title} />
 
-              <PortfolioTechs style={{ marginBottom: '1.5rem' }}>
-                {selectedProject.technologies.map((tech) => (
-                  <TechTag key={tech}>{tech}</TechTag>
-                ))}
-              </PortfolioTechs>
+            <ProjectData>
+              <ProjectIndex>
+                {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS_DATA.length).padStart(2, '0')}
+              </ProjectIndex>
+              <ProjectTitle>{project.title}</ProjectTitle>
+              <ProjectResult>
+                <span>Outcome</span>
+                {project.result}
+              </ProjectResult>
+              <ProjectDescription>{project.description}</ProjectDescription>
 
-              <ModalActions>
-                {selectedProject.live && (
+              <Actions>
+                {project.live && (
                   <a
-                    href={selectedProject.live}
+                    href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="button button--flex button--small"
+                    className="button button--small button--flex"
                   >
-                    Live Demo <FaExternalLinkAlt />
+                    Demo <FaExternalLinkAlt className="button__icon" />
                   </a>
                 )}
                 <a
-                  href={selectedProject.github}
+                  href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="button button--flex button--small"
-                  style={{ backgroundColor: 'var(--title-color)' }}
+                  className="button button--small button--flex button--ghost"
                 >
-                  GitHub <FaGithub />
+                  GitHub <FaGithub className="button__icon" />
                 </a>
-              </ModalActions>
-            </ModalBox>
-          </ModalOverlay>
-        )}
-      </AnimatePresence>
+              </Actions>
+
+              <PortfolioFooter>
+                <ProjectDots aria-label="Portfolio slides">
+                  {PROJECTS_DATA.map((item, index) => (
+                    <Dot
+                      key={item.id}
+                      type="button"
+                      $active={index === activeIndex}
+                      onClick={() => goToProject(index)}
+                      aria-label={`Show ${item.title}`}
+                      aria-current={index === activeIndex ? 'true' : undefined}
+                    />
+                  ))}
+                </ProjectDots>
+                <div>
+                  <IconLink href={project.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                    <FaGithub />
+                  </IconLink>
+                </div>
+              </PortfolioFooter>
+            </ProjectData>
+          </Slide>
+        </AnimatePresence>
+
+        <Controls>
+          <ArrowButton type="button" onClick={showPrevious} aria-label="Previous project">
+            <FaArrowLeft />
+          </ArrowButton>
+          <ArrowButton type="button" onClick={showNext} aria-label="Next project">
+            <FaArrowRight />
+          </ArrowButton>
+        </Controls>
+      </PortfolioContainer>
     </PortfolioSection>
   );
 };

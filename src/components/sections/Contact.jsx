@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaCopy, FaCheck } from 'react-icons/fa';
 import { PERSONAL_INFO } from '../../utils/constants';
 
 const ContactSection = styled.section`
-  padding: 3rem 0 4rem;
+  padding: 3.5rem 0 4.5rem;
 
   @media screen and (min-width: 768px) {
-    padding: 6rem 0 3rem;
+    padding: 7.5rem 0 4rem;
   }
 `;
 
@@ -193,7 +193,13 @@ const FormMessage = styled(motion.div)`
   }
 `;
 
+const SubmitIcon = styled(motion.span)`
+  display: inline-flex;
+  align-items: center;
+`;
+
 const Contact = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -204,6 +210,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState(null);
   const [copiedKey, setCopiedKey] = useState(null);
+  const isSent = submitMessage?.type === 'success';
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -388,20 +395,43 @@ const Contact = () => {
               type="submit"
               className="button button--flex"
               disabled={isSubmitting}
+              aria-busy={isSubmitting}
               style={{ width: '100%' }}
             >
-              {isSubmitting ? 'Sending Message...' : 'Send Message'}
-              <FaPaperPlane className="button__icon" />
+              {isSubmitting ? 'Sending Message...' : isSent ? 'Message Sent' : 'Send Message'}
+              <AnimatePresence mode="wait" initial={false}>
+                <SubmitIcon
+                  key={isSubmitting ? 'sending' : isSent ? 'sent' : 'ready'}
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+                  animate={isSubmitting && !prefersReducedMotion
+                    ? { opacity: 1, x: [0, 7, 0], y: [0, -3, 0] }
+                    : { opacity: 1, x: 0, y: 0, scale: isSent && !prefersReducedMotion ? [0.8, 1.15, 1] : 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.7 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : isSubmitting ? 0.8 : 0.2,
+                    repeat: isSubmitting && !prefersReducedMotion ? Infinity : 0,
+                  }}
+                >
+                  {isSent
+                    ? <FaCheck className="button__icon" />
+                    : <FaPaperPlane className="button__icon" />}
+                </SubmitIcon>
+              </AnimatePresence>
             </button>
           </div>
 
           <AnimatePresence>
             {submitMessage && (
               <FormMessage
+                key={`${submitMessage.type}-${submitMessage.text}`}
                 className={submitMessage.type}
-                initial={{ opacity: 0, y: 10 }}
+                role={submitMessage.type === 'error' ? 'alert' : 'status'}
+                aria-live={submitMessage.type === 'error' ? 'assertive' : 'polite'}
+                aria-atomic="true"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               >
                 {submitMessage.text}
               </FormMessage>

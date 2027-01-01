@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styled from 'styled-components';
 import { ThemeProvider } from './context/ThemeContext';
@@ -52,7 +52,25 @@ const MainContent = styled.main`
 const App = () => {
   const [errorBoundaryKey, setErrorBoundaryKey] = useState(0);
   const canonicalUrl = `${SITE_BASE_URL}/`;
-  const previewImage = `${SITE_BASE_URL}/assets/passport.jpg`;
+  const previewImage = `${SITE_BASE_URL}/assets/og-image.jpg`;
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+
+      requestAnimationFrame(() => {
+        const element = document.getElementById(hash);
+        if (element) {
+          element.scrollIntoView({ block: 'start' });
+        }
+      });
+    };
+
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+    return () => window.removeEventListener('hashchange', scrollToHash);
+  }, []);
 
   return (
     <ThemeProvider>
@@ -62,14 +80,14 @@ const App = () => {
       >
         <AppContainer>
           <Helmet>
-            <title>Denis Mwanzia - Full-Stack Developer & IT Specialist</title>
+            <title>Denis Mwanzia | Full-Stack Developer & IT Specialist</title>
             <meta
               name="description"
-              content="Portfolio of Denis Mwanzia, a passionate Full-Stack Web Developer and IT Specialist based in Kenya. Showcasing projects, technical skills, and experience."
+              content="Denis Mwanzia is a Nairobi-based full-stack developer and IT specialist building React, Django, MERN, AI and network infrastructure solutions."
             />
             <meta
               name="keywords"
-              content="web developer, full-stack developer, react, javascript, portfolio, denis mwanzia, kenya, mern stack, django, python, networking"
+              content="Denis Mwanzia, Nairobi web developer, full-stack developer, React, MERN, Django, Python, AI, networking"
             />
             <meta name="author" content="Denis Mwanzia" />
             <meta name="robots" content="index, follow" />
@@ -79,11 +97,11 @@ const App = () => {
             <meta property="og:url" content={canonicalUrl} />
             <meta
               property="og:title"
-              content="Denis Mwanzia - Full-Stack Developer & IT Specialist"
+              content="Denis Mwanzia | Full-Stack Developer & IT Specialist"
             />
             <meta
               property="og:description"
-              content="Portfolio of Denis Mwanzia, a passionate Full-Stack Developer and IT Specialist based in Kenya."
+              content="Selected software projects across web development, practical AI and network infrastructure."
             />
             <meta property="og:image" content={previewImage} />
 
@@ -92,11 +110,11 @@ const App = () => {
             <meta property="twitter:url" content={canonicalUrl} />
             <meta
               property="twitter:title"
-              content="Denis Mwanzia - Full-Stack Developer & IT Specialist"
+              content="Denis Mwanzia | Full-Stack Developer & IT Specialist"
             />
             <meta
               property="twitter:description"
-              content="Portfolio of Denis Mwanzia, a passionate Full-Stack Developer and IT Specialist based in Kenya."
+              content="Selected software projects across web development, practical AI and network infrastructure."
             />
             <meta property="twitter:image" content={previewImage} />
 
@@ -107,6 +125,32 @@ const App = () => {
               href="https://fonts.gstatic.com"
               crossOrigin="anonymous"
             />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+            <script type="application/ld+json">{JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Denis Mwanzia',
+              url: canonicalUrl,
+              jobTitle: 'Full-Stack Developer and IT Specialist',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Nairobi',
+                addressCountry: 'Kenya',
+              },
+              sameAs: [
+                'https://www.linkedin.com/in/denis-mwanzia',
+                'https://github.com/Denis-Mwanzia',
+              ],
+              knowsAbout: [
+                'React',
+                'Django',
+                'MERN',
+                'Python',
+                'Machine Learning',
+                'Network Infrastructure',
+              ],
+            })}</script>
           </Helmet>
 
           <ScrollProgress />

@@ -5,22 +5,19 @@
   "homepage": ".",
   "private": true,
   "dependencies": {
-    "@formspree/react": "^3.0.0",
     "framer-motion": "^7.2.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-helmet-async": "^1.2.3",
     "react-icons": "^4.4.0",
-    "react-intersection-observer": "^9.4.1",
-    "react-is": "^18.3.1",
     "react-parallax-tilt": "^1.7.307",
-    "styled-components": "^5.3.5",
-    "typewriter-effect": "^2.22.0"
+    "styled-components": "^5.3.5"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --strictPort",
+    "optimize:assets": "node scripts/optimize-assets.mjs",
     "test": "echo \"No tests configured. Add Vitest for Vite.\" && exit 0"
   },
   "browserslist": {
@@ -48,8 +45,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
-    "gh-pages": "^6.3.0",
     "postcss": "^8.4.47",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.13",
     "vite": "^5.4.8"
   }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   FaGraduationCap,
   FaBriefcase,
@@ -10,15 +10,15 @@ import {
 import CertificationsShowcase from './CertificationsShowcase';
 
 const QualificationSection = styled.section`
-  padding: 2rem 0 4rem;
-  @media screen and (min-width: 768px) { padding: 6rem 0 2rem; }
+  padding: 3.5rem 0 4.5rem;
+  @media screen and (min-width: 768px) { padding: 7.5rem 0 3.5rem; }
 `;
 
 const QualificationTabs = styled.div`
   display: flex;
   justify-content: center;
   gap: 0.35rem;
-  margin-bottom: var(--mb-2-5);
+  margin-bottom: 2rem;
   flex-wrap: wrap;
   background: var(--container-color);
   border: 1px solid var(--surface-outline);
@@ -28,6 +28,10 @@ const QualificationTabs = styled.div`
   max-width: fit-content;
   margin-left: auto;
   margin-right: auto;
+
+  @media screen and (min-width: 768px) {
+    margin-bottom: 2.5rem;
+  }
 `;
 
 const QualificationButton = styled.button`
@@ -62,9 +66,11 @@ const QualificationSections = styled.div`
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
+  padding: 0.5rem 0;
+  position: relative;
 `;
 
-const QualificationData = styled.div`
+const QualificationData = styled(motion.div)`
   display: grid;
   grid-template-columns: 1fr max-content 1fr;
   column-gap: 0.75rem;
@@ -95,18 +101,20 @@ const QualificationCalendar = styled.div`
   gap: 0.35rem;
 `;
 
-const QualificationRounder = styled.span`
+const QualificationRounder = styled(motion.span)`
   display: inline-block;
   width: 13px; height: 13px;
   background-color: var(--first-color);
   border-radius: 50%;
 `;
 
-const QualificationLine = styled.span`
+const QualificationLine = styled(motion.span)`
   display: block;
   width: 1px; height: 100%;
   background-color: var(--first-color);
-  transform: translate(6px, -7px);
+  margin-left: 6px;
+  margin-top: -7px;
+  transform-origin: top;
 `;
 
 const tabVariants = {
@@ -115,8 +123,16 @@ const tabVariants = {
   exit:   { opacity: 0, y: -10, transition: { duration: 0.2 } },
 };
 
+const reducedTabVariants = {
+  hidden: { opacity: 1, y: 0 },
+  show: { opacity: 1, y: 0 },
+  exit: { opacity: 1, y: 0 },
+};
+
 const Qualification = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState('education');
+  const activeTabVariants = prefersReducedMotion ? reducedTabVariants : tabVariants;
 
   const educationData = [
     { title: 'BSc in Information Technology', subtitle: 'Kabarak University',          date: '2017 - 2023'  },
@@ -157,13 +173,24 @@ const Qualification = () => {
           >
             <FaCertificate /> Certifications
           </QualificationButton>
+
         </QualificationTabs>
 
         <AnimatePresence mode="wait">
-          {activeTab !== 'certifications' ? (
+          {activeTab === 'certifications' ? (
+            <motion.div
+              key="certifications"
+              variants={activeTabVariants}
+              initial="hidden"
+              animate="show"
+              exit="exit"
+            >
+              <CertificationsShowcase />
+            </motion.div>
+          ) : (
             <motion.div
               key={activeTab}
-              variants={tabVariants}
+              variants={activeTabVariants}
               initial="hidden"
               animate="show"
               exit="exit"
@@ -173,7 +200,13 @@ const Qualification = () => {
                   {currentItems.map((item, index) => {
                     const isEven = index % 2 === 0;
                     return (
-                      <QualificationData key={item.title}>
+                      <QualificationData
+                        key={item.title}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.35, delay: prefersReducedMotion ? 0 : index * 0.08 }}
+                      >
                         {isEven ? (
                           <>
                             <div>
@@ -184,8 +217,20 @@ const Qualification = () => {
                               </QualificationCalendar>
                             </div>
                             <div>
-                              <QualificationRounder />
-                              {index !== currentItems.length - 1 && <QualificationLine />}
+                              <QualificationRounder
+                                initial={prefersReducedMotion ? false : { scale: 0.65, opacity: 0.6 }}
+                                whileInView={{ scale: 1, opacity: 1 }}
+                                viewport={{ once: true, amount: 0.8 }}
+                                transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+                              />
+                              {index !== currentItems.length - 1 && (
+                                <QualificationLine
+                                  initial={prefersReducedMotion ? false : { scaleY: 0 }}
+                                  whileInView={{ scaleY: 1 }}
+                                  viewport={{ once: true, amount: 0.8 }}
+                                  transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: 'easeOut' }}
+                                />
+                              )}
                             </div>
                             <div />
                           </>
@@ -193,8 +238,20 @@ const Qualification = () => {
                           <>
                             <div />
                             <div>
-                              <QualificationRounder />
-                              {index !== currentItems.length - 1 && <QualificationLine />}
+                              <QualificationRounder
+                                initial={prefersReducedMotion ? false : { scale: 0.65, opacity: 0.6 }}
+                                whileInView={{ scale: 1, opacity: 1 }}
+                                viewport={{ once: true, amount: 0.8 }}
+                                transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+                              />
+                              {index !== currentItems.length - 1 && (
+                                <QualificationLine
+                                  initial={prefersReducedMotion ? false : { scaleY: 0 }}
+                                  whileInView={{ scaleY: 1 }}
+                                  viewport={{ once: true, amount: 0.8 }}
+                                  transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: 'easeOut' }}
+                                />
+                              )}
                             </div>
                             <div>
                               <QualificationTitle>{item.title}</QualificationTitle>
@@ -210,16 +267,6 @@ const Qualification = () => {
                   })}
                 </div>
               </QualificationSections>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="certifications"
-              variants={tabVariants}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-            >
-              <CertificationsShowcase />
             </motion.div>
           )}
         </AnimatePresence>
