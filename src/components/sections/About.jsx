@@ -21,17 +21,40 @@ const AboutContainer = styled.div`
 `;
 
 const TiltWrapper = styled(Tilt)`
+  position: relative;
   justify-self: center;
-  width: min(100%, 260px);
+  width: min(100%, 300px);
   display: flex;
   justify-content: center;
 
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 2% -0.5rem;
+    opacity: 0.14;
+    background-image: radial-gradient(circle, var(--first-color) 1px, transparent 1.25px);
+    background-size: 10px 10px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  &:hover::after {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px var(--first-color));
+    transform: scale(1.05);
+  }
+
   @media screen and (min-width: 768px) {
-    width: min(100%, 320px);
+    width: min(100%, 360px);
   }
 `;
 
 const AboutImg = styled.img`
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 100%;
   object-fit: contain;
@@ -214,8 +237,16 @@ const About = () => {
       <span className="section__subtitle">My background & expertise</span>
 
       <AboutContainer className="container">
-        <TiltWrapper tiltMaxAngleX={12} tiltMaxAngleY={12} perspective={1000} scale={1.02}>
-          <AboutImg src={PERSONAL_INFO.aboutImage || '/assets/about.PNG'} alt="Denis Mwanzia" />
+        <TiltWrapper
+          tiltMaxAngleX={12}
+          tiltMaxAngleY={12}
+          perspective={1000}
+          scale={1.02}
+        >
+          <AboutImg
+            src={PERSONAL_INFO.aboutImage || '/assets/about.PNG'}
+            alt="Denis Mwanzia"
+          />
         </TiltWrapper>
 
         <AboutData>
