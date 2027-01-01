@@ -34,12 +34,11 @@ const TiltWrapper = styled(Tilt)`
 const AboutImg = styled.img`
   width: 100%;
   max-width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: contain;
+  object-position: center bottom;
   border: 0;
   border-radius: 0;
-  box-shadow: none;
+  filter: drop-shadow(0 12px 16px rgba(23, 33, 31, 0.14));
 `;
 
 const AboutData = styled.div`
@@ -66,53 +65,135 @@ const AboutDescription = styled.p`
 
 const AboutInfo = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
   margin-bottom: var(--mb-2);
+`;
 
-  @media screen and (min-width: 480px) {
-    gap: 1rem;
-  }
+const AboutInfoFeature = styled.div`
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 7.5rem;
+  padding: 1rem 1.15rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  color: #ffffff;
+  background: linear-gradient(125deg, var(--first-color-second), var(--first-color));
 
-  @media screen and (min-width: 768px) {
-    gap: 0.5rem;
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 8rem;
+    height: 8rem;
+    top: -4.5rem;
+    right: -2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1rem rgba(255, 255, 255, 0.06),
+      0 0 0 2rem rgba(255, 255, 255, 0.04);
+    pointer-events: none;
   }
 `;
 
 const AboutInfoBox = styled.div`
-  text-align: center;
   min-width: 0;
-  padding: 0.75rem 0.25rem;
-  transition: all 0.3s ease;
-
-  @media screen and (min-width: 480px) {
-    padding: 1rem 0.5rem;
-  }
+  min-height: 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--surface-outline);
+  border-radius: 0.85rem;
+  background: var(--container-color);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
+    border-color: var(--first-color);
   }
+`;
+
+const AboutInfoBoxTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 `;
 
 const InfoIcon = styled.div`
-  font-size: 1.25rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--badge-bg);
   color: var(--first-color);
-  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+`;
+
+const AboutInfoEyebrow = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.62rem;
+  font-weight: var(--font-semi-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 `;
 
 const AboutInfoTitle = styled.span`
-  font-size: clamp(1.05rem, 3vw + 0.25rem, 1.45rem);
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
   font-weight: var(--font-bold);
   color: var(--title-color);
   display: block;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+`;
+
+const AboutInfoFeatureTitle = styled.span`
+  display: block;
+  font-size: clamp(2.8rem, 6vw, 3.6rem);
+  font-weight: var(--font-bold);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+`;
+
+const AboutInfoFeatureName = styled.span`
+  display: block;
+  max-width: 15rem;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: var(--font-semi-bold);
+  line-height: 1.35;
+`;
+
+const AboutInfoFeatureNote = styled.span`
+  display: block;
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.68rem;
+  line-height: 1.3;
 `;
 
 const AboutInfoName = styled.span`
-  font-size: clamp(0.68rem, 1.2vw + 0.25rem, 0.75rem);
+  font-size: 0.72rem;
   color: var(--text-color-light);
   display: block;
   font-weight: var(--font-medium);
-  line-height: 1.3;
+  line-height: 1.35;
 `;
 
 const AboutButtons = styled.div`
@@ -139,30 +220,39 @@ const About = () => {
 
         <AboutData>
           <AboutDescription>
-            I am a full-stack developer and IT specialist with a Bachelor of Science
-            in Information Technology, MERN training through Power Learn Project,
-            and hands-on experience across software, AI and network infrastructure.
-            I build practical products with a strong bias toward usability,
-            maintainability and measurable outcomes.
+            I am a full-stack developer and IT specialist with a Bachelor of
+            Science in Information Technology (Second Class Upper Division),
+            software engineering training through Power Learn Project, and
+            hands-on experience across software, AI and network infrastructure.
+            I have resolved more than 50 connectivity support cases and improved
+            system uptime by 15%. I am also an active member of the Internet
+            Society (ISOC).
           </AboutDescription>
 
-          <AboutInfo>
+          <AboutInfo aria-label="Selected career impact">
+            <AboutInfoFeature>
+              <AboutInfoFeatureTitle>50+</AboutInfoFeatureTitle>
+              <div>
+                <AboutInfoEyebrow><FaBriefcase /> Field support</AboutInfoEyebrow>
+                <AboutInfoFeatureName>client connectivity cases resolved</AboutInfoFeatureName>
+                <AboutInfoFeatureNote>Tabasamu Fiber Networks</AboutInfoFeatureNote>
+              </div>
+            </AboutInfoFeature>
+
             <AboutInfoBox>
-              <InfoIcon><FaBriefcase /></InfoIcon>
-              <AboutInfoTitle>Since 2023</AboutInfoTitle>
-              <AboutInfoName>Professional <br /> Experience</AboutInfoName>
+              <AboutInfoBoxTop>
+                <InfoIcon><FaAward /></InfoIcon>
+                <AboutInfoTitle>15%</AboutInfoTitle>
+              </AboutInfoBoxTop>
+              <AboutInfoName>System uptime improvement</AboutInfoName>
             </AboutInfoBox>
 
             <AboutInfoBox>
-              <InfoIcon><FaAward /></InfoIcon>
-              <AboutInfoTitle>5</AboutInfoTitle>
-              <AboutInfoName>Selected <br /> Projects</AboutInfoName>
-            </AboutInfoBox>
-
-            <AboutInfoBox>
-              <InfoIcon><FaGraduationCap /></InfoIcon>
-              <AboutInfoTitle>07+</AboutInfoTitle>
-              <AboutInfoName>Certifications <br /> Earned</AboutInfoName>
+              <AboutInfoBoxTop>
+                <InfoIcon><FaGraduationCap /></InfoIcon>
+                <AboutInfoTitle>9</AboutInfoTitle>
+              </AboutInfoBoxTop>
+              <AboutInfoName>Credentials & training</AboutInfoName>
             </AboutInfoBox>
           </AboutInfo>
 

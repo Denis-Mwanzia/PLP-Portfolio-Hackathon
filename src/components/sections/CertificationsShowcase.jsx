@@ -18,28 +18,26 @@ import {
   FaCalendarAlt,
   FaCopy,
   FaCheck,
-  FaCheckCircle,
   FaTimes,
   FaFilePdf,
   FaBuilding,
 } from 'react-icons/fa';
 
-// Certifications Enhanced Data
+// Certificate and training details aligned with the current resume.
 export const CERTIFICATES_DATA = [
   {
     id: 'mern-fullstack',
-    title: 'Full-Stack Development (MERN Stack)',
+    title: 'Software Engineering (Full-Stack MERN)',
     issuer: 'Power Learn Project Academy',
     issuerType: 'Software Engineering Academy',
     category: 'dev',
     categoryLabel: 'Full-Stack Dev',
-    date: '2025',
+    date: 'Mar - Jul 2025',
     credentialId: 'PLP-MERN-2025-DM',
-    skills: ['React', 'Node.js', 'MongoDB', 'Express.js', 'REST APIs', 'DevOps'],
+    skills: ['MERN Stack', 'Full-Stack Development'],
     file: 'denis Full-Stack Development MERN Stack certificate.pdf',
     pdfUrl: '/assets/certificates/denis%20Full-Stack%20Development%20MERN%20Stack%20certificate.pdf',
-    description:
-      'Rigorous software engineering certification focused on modern MERN stack architecture, asynchronous APIs, component design and production deployment.',
+    description: 'Software engineering training focused on full-stack MERN development.',
     icon: FaCode,
     theme: {
       accent: '#10b981',
@@ -52,17 +50,16 @@ export const CERTIFICATES_DATA = [
   {
     id: 'ai-literacy',
     title: 'AI Literacy Certified Course',
-    issuer: 'Otermans Institute (OI AI)',
-    issuerType: 'Global AI Institute',
+    issuer: 'Open Institute of Artificial Intelligence',
+    issuerType: 'Artificial Intelligence',
     category: 'ai',
     categoryLabel: 'AI & Machine Learning',
-    date: '2025',
+    date: 'Sep 2025',
     credentialId: 'OIAI25-ER35KX',
-    skills: ['Artificial Intelligence', 'Machine Learning', 'AI Literacy', 'AI Ethics', 'Prompting'],
+    skills: ['Artificial Intelligence', 'AI Literacy'],
     file: 'OIAI25-ER35KX.pdf',
     pdfUrl: '/assets/certificates/OIAI25-ER35KX.pdf',
-    description:
-      'Accredited program certifying foundations of artificial intelligence, machine learning pipelines, algorithmic thinking and ethical AI deployment.',
+    description: 'Course covering artificial intelligence literacy.',
     icon: FaRobot,
     theme: {
       accent: '#a855f7',
@@ -74,18 +71,17 @@ export const CERTIFICATES_DATA = [
   },
   {
     id: 'generative-ai-bwai',
-    title: 'Generative AI — Build with AI (BwAI)',
+    title: 'Build with AI: ADK, Genkit & Vertex AI',
     issuer: 'Unstacked Labs',
     issuerType: 'Applied AI Accelerator',
     category: 'ai',
     categoryLabel: 'Generative AI',
-    date: '2025',
+    date: 'Sep - Nov 2025',
     credentialId: 'BWAI-2025-UL07',
-    skills: ['Google Genkit', 'Vertex AI', 'Google ADK', 'Agentic Workflows', 'LLM Integration'],
+    skills: ['ADK', 'Genkit', 'Vertex AI'],
     file: 'unstacked-labs-bwai-certificate.pdf',
     pdfUrl: '/assets/certificates/unstacked-labs-bwai-certificate.pdf',
-    description:
-      'Specialized practical certification covering Google Vertex AI, Genkit orchestration, agent framework development and end-to-end generative AI product builds.',
+    description: 'Build with AI training covering ADK, Genkit and Vertex AI.',
     icon: FaMagic,
     theme: {
       accent: '#ec4899',
@@ -96,19 +92,39 @@ export const CERTIFICATES_DATA = [
     },
   },
   {
+    id: 'generative-ai-training',
+    title: 'Building Generative AI Applications',
+    issuer: 'The Open University of Kenya & BCS Technology International',
+    issuerType: 'Artificial Intelligence Training',
+    category: 'ai',
+    categoryLabel: 'Generative AI',
+    date: '5 February 2026',
+    skills: ['Generative AI Applications', 'Application Development'],
+    file: 'building-generative-ai-apps.pdf',
+    pdfUrl: '/assets/certificates/building-generative-ai-apps.pdf',
+    description:
+      'A 12-week programme jointly offered by the Open University of Kenya and BCS Technology International.',
+    icon: FaRobot,
+    theme: {
+      accent: '#a855f7',
+      gradient: 'linear-gradient(135deg, #7c3aed 0%, #d946ef 100%)',
+      glow: 'rgba(217, 70, 239, 0.3)',
+      badgeBg: 'rgba(168, 85, 247, 0.15)',
+      badgeBorder: 'rgba(168, 85, 247, 0.4)',
+    },
+  },
+  {
     id: 'cloud-infrastructure',
-    title: 'Cloud Infrastructure & Services',
-    issuer: 'Amazon Web Services Training',
-    issuerType: 'Cloud Architecture',
+    title: 'Fundamentals of Cloud Infrastructure and Services',
+    issuer: 'ICT Authority & Pathways Technologies',
+    issuerType: 'Cloud Infrastructure',
     category: 'cloud',
     categoryLabel: 'Cloud & DevOps',
-    date: '2025',
-    credentialId: 'AWS-CIS-2025-09',
-    skills: ['AWS Cloud', 'Virtualization', 'Cloud Security', 'Networking', 'Scalability'],
+    date: 'Jan 2026',
+    skills: ['Cloud Infrastructure', 'Cloud Services'],
     file: 'cloud-infrastructure-and-services.pdf',
     pdfUrl: '/assets/certificates/cloud-infrastructure-and-services.pdf',
-    description:
-      'Enterprise-grade cloud certification validating core compute architecture, storage models, secure networking and resilient infrastructure deployment on AWS.',
+    description: 'Fundamentals of cloud infrastructure and services.',
     icon: FaCloud,
     theme: {
       accent: '#f59e0b',
@@ -119,19 +135,64 @@ export const CERTIFICATES_DATA = [
     },
   },
   {
+    id: 'ict-graduate-registration',
+    title: 'ICT Graduate Registration',
+    issuer: 'ICT Authority',
+    issuerType: 'Professional Registration',
+    category: 'professional',
+    categoryLabel: 'ICT Registration',
+    date: '30 Oct 2025',
+    credentialId: 'ICTA/STD/PROF/15E2D7556C',
+    skills: ['ICT Graduate', 'Government ICT Standards'],
+    file: 'ICT Graduate.pdf',
+    pdfUrl: '/assets/certificates/ICT%20Graduate.pdf',
+    description:
+      'Registration as an ICT Graduate under Government ICT Standards, valid for three years from 30 October 2025.',
+    icon: FaGraduationCap,
+    theme: {
+      accent: '#0ea5e9',
+      gradient: 'linear-gradient(135deg, #0284c7 0%, #0d9488 100%)',
+      glow: 'rgba(2, 132, 199, 0.3)',
+      badgeBg: 'rgba(14, 165, 233, 0.15)',
+      badgeBorder: 'rgba(14, 165, 233, 0.4)',
+    },
+  },
+  {
+    id: 'ict-authority-ai-training',
+    title: 'Artificial Intelligence Training',
+    issuer: 'ICT Authority, Kenya & Pathways Technologies',
+    issuerType: 'Artificial Intelligence Training',
+    category: 'ai',
+    categoryLabel: 'Artificial Intelligence',
+    date: '19 Jul 2026',
+    credentialId: 'ICTA-1784492191-7426-19256',
+    skills: ['Artificial Intelligence', 'AI Training'],
+    file: 'Artificial Intelligence Training.pdf',
+    pdfUrl: '/assets/certificates/artificial-intelligence-training-ict-authority.pdf',
+    description:
+      'Artificial Intelligence Training conducted by the ICT Authority, Kenya in collaboration with Pathways Technologies.',
+    icon: FaRobot,
+    theme: {
+      accent: '#6366f1',
+      gradient: 'linear-gradient(135deg, #4f46e5 0%, #0891b2 100%)',
+      glow: 'rgba(99, 102, 241, 0.3)',
+      badgeBg: 'rgba(99, 102, 241, 0.15)',
+      badgeBorder: 'rgba(99, 102, 241, 0.4)',
+    },
+  },
+  {
     id: 'cybersecurity',
-    title: 'Cybersecurity & Emerging Technologies',
-    issuer: 'ICT Authority Smart Academy',
-    issuerType: 'Cyber Defense & InfoSec',
+    title: 'Cybersecurity & Emerging Technologies Awareness',
+    issuer: 'ICT Authority',
+    issuerType: 'Cybersecurity Awareness',
     category: 'security',
     categoryLabel: 'Cybersecurity',
-    date: '2024',
+    date: 'Dec 2024',
     credentialId: 'CYBER-2024-002',
-    skills: ['Threat Assessment', 'Network Defense', 'InfoSec Protocols', 'Security Hygiene'],
+    skills: ['Cybersecurity', 'Emerging Technologies'],
     file: 'cybersecurity-certificate.pdf',
     pdfUrl: '/assets/certificates/cybersecurity-certificate.pdf',
-    description:
-      'Advanced cybersecurity accreditation addressing vulnerability management, threat prevention, network security posture and emergent cyber resilience.',
+    description: 'Awareness training in cybersecurity and emerging technologies.',
     icon: FaShieldAlt,
     theme: {
       accent: '#ef4444',
@@ -143,18 +204,17 @@ export const CERTIFICATES_DATA = [
   },
   {
     id: 'sql-database',
-    title: 'SQL Training & Database Management',
-    issuer: 'Learnomate Technologies Pvt Ltd',
+    title: 'SQL Database Training Certificate',
+    issuer: 'Learnomate Technologies',
     issuerType: 'Database Systems',
     category: 'data',
     categoryLabel: 'Database & SQL',
-    date: '2024',
+    date: 'Jan 2024',
     credentialId: 'SQL-2024-001',
-    skills: ['SQL Querying', 'Relational Schemas', 'Indexing & Optimization', 'Data Integrity'],
+    skills: ['SQL', 'Database Systems'],
     file: 'sql-certificate.pdf',
     pdfUrl: '/assets/certificates/sql-certificate.pdf',
-    description:
-      'Comprehensive database mastery covering complex relational queries, stored procedures, schema normalization and query performance tuning.',
+    description: 'SQL database training.',
     icon: FaDatabase,
     theme: {
       accent: '#3b82f6',
@@ -162,29 +222,6 @@ export const CERTIFICATES_DATA = [
       glow: 'rgba(37, 99, 235, 0.3)',
       badgeBg: 'rgba(59, 130, 246, 0.15)',
       badgeBorder: 'rgba(59, 130, 246, 0.4)',
-    },
-  },
-  {
-    id: 'ict-graduate',
-    title: 'ICT Graduate Trainee Certification',
-    issuer: 'ICT Authority Kenya',
-    issuerType: 'National ICT Leadership',
-    category: 'graduate',
-    categoryLabel: 'ICT Graduate',
-    date: '2023 - 2024',
-    credentialId: 'ICTA-GRAD-2024',
-    skills: ['Enterprise ICT Systems', 'IT Governance', 'Infrastructure Support', 'Digital Transformation'],
-    file: 'ICT Graduate.pdf',
-    pdfUrl: '/assets/certificates/ICT%20Graduate.pdf',
-    description:
-      'Professional certification from the ICT Authority graduate program covering enterprise ICT infrastructure, support operations and digital transformation initiatives.',
-    icon: FaGraduationCap,
-    theme: {
-      accent: '#0ea5e9',
-      gradient: 'linear-gradient(135deg, #0284c7 0%, #0d9488 100%)',
-      glow: 'rgba(2, 132, 199, 0.3)',
-      badgeBg: 'rgba(14, 165, 233, 0.15)',
-      badgeBorder: 'rgba(14, 165, 233, 0.4)',
     },
   },
 ];
@@ -492,7 +529,7 @@ const SkillBadge = styled.span`
 // Card Interactive Actions
 const CardActions = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: ${(p) => (p.$hasPdf ? 'repeat(2, 1fr)' : '1fr')};
   gap: 0.6rem;
   padding-top: 0.85rem;
   margin-top: auto;
@@ -705,6 +742,17 @@ const CertificateIframe = styled.iframe`
   background: #ffffff;
 `;
 
+const PreviewNotice = styled.div`
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 280px;
+  padding: 2rem;
+  color: #ffffff;
+  text-align: center;
+  background: #1a1a1a;
+`;
+
 const ModalDetailsPanel = styled.div`
   padding: 1.5rem;
   display: flex;
@@ -773,6 +821,7 @@ const cardItemVariants = {
 const CertificationsShowcase = () => {
   const [activeModalCert, setActiveModalCert] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+  const certificatePdfCount = CERTIFICATES_DATA.filter((cert) => cert.pdfUrl).length;
 
   // Close modal on escape key
   useEffect(() => {
@@ -814,38 +863,18 @@ const CertificationsShowcase = () => {
             <FaAward />
           </MetricIconBox>
           <MetricText>
-            <MetricValue>7 Certified</MetricValue>
-            <MetricLabel>Official Credentials</MetricLabel>
+            <MetricValue>{CERTIFICATES_DATA.length}</MetricValue>
+            <MetricLabel>Certificates & training</MetricLabel>
           </MetricText>
         </MetricItem>
 
         <MetricItem>
           <MetricIconBox $color="#3b82f6" $bg="rgba(59, 130, 246, 0.12)">
-            <FaCheckCircle />
-          </MetricIconBox>
-          <MetricText>
-            <MetricValue>100% Verified</MetricValue>
-            <MetricLabel>Institution Backed</MetricLabel>
-          </MetricText>
-        </MetricItem>
-
-        <MetricItem>
-          <MetricIconBox $color="#8b5cf6" $bg="rgba(139, 92, 246, 0.12)">
-            <FaMagic />
-          </MetricIconBox>
-          <MetricText>
-            <MetricValue>25+ Skills</MetricValue>
-            <MetricLabel>Accredited Stack</MetricLabel>
-          </MetricText>
-        </MetricItem>
-
-        <MetricItem>
-          <MetricIconBox $color="#f59e0b" $bg="rgba(245, 158, 11, 0.12)">
             <FaFilePdf />
           </MetricIconBox>
           <MetricText>
-            <MetricValue>Live PDFs</MetricValue>
-            <MetricLabel>Quick Preview & DL</MetricLabel>
+            <MetricValue>{certificatePdfCount}</MetricValue>
+            <MetricLabel>Certificate PDFs available</MetricLabel>
           </MetricText>
         </MetricItem>
       </MetricsBar>
@@ -881,8 +910,8 @@ const CertificationsShowcase = () => {
                           <CategoryBadge>{cert.categoryLabel}</CategoryBadge>
                         </div>
                         <VerifiedIndicator>
-                          <FaCheckCircle aria-hidden="true" />
-                          Verified
+                          <FaAward aria-hidden="true" />
+                          Training
                         </VerifiedIndicator>
                       </CardHeader>
 
@@ -914,7 +943,7 @@ const CertificationsShowcase = () => {
                         )}
                       </SkillsWrapper>
 
-                      <CardActions>
+                      <CardActions $hasPdf={Boolean(cert.pdfUrl)}>
                         <ActionBtn
                           $primary
                           onClick={() => setActiveModalCert(cert)}
@@ -923,15 +952,17 @@ const CertificationsShowcase = () => {
                           <FaEye /> Quick View
                         </ActionBtn>
 
-                        <ActionLink
-                          href={cert.pdfUrl}
-                          download
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Download PDF for ${cert.title}`}
-                        >
-                          <FaDownload /> PDF
-                        </ActionLink>
+                        {cert.pdfUrl && (
+                          <ActionLink
+                            href={cert.pdfUrl}
+                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Download PDF for ${cert.title}`}
+                          >
+                            <FaDownload /> PDF
+                          </ActionLink>
+                        )}
                       </CardActions>
                     </CardBody>
                   </CertCardContainer>
@@ -977,7 +1008,7 @@ const CertificationsShowcase = () => {
                     {activeModalCert.title}
                   </ModalTitle>
                   <ModalSubtitle>
-                    <FaCheckCircle color="#10b981" /> {activeModalCert.issuer} •{' '}
+                    <FaCertificate color="#10b981" /> {activeModalCert.issuer} •{' '}
                     {activeModalCert.categoryLabel}
                   </ModalSubtitle>
                 </ModalTitleGroup>
@@ -991,14 +1022,20 @@ const CertificationsShowcase = () => {
 
               <ModalBody>
                 {/* Live PDF Viewer Embedded */}
-                <IframePreviewWrap>
-                  <CertificateIframe
-                    src={`${activeModalCert.pdfUrl}#toolbar=0`}
-                    title={`Certificate PDF: ${activeModalCert.title}`}
-                  />
-                </IframePreviewWrap>
+                {activeModalCert.pdfUrl ? (
+                  <IframePreviewWrap>
+                    <CertificateIframe
+                      src={`${activeModalCert.pdfUrl}#toolbar=0`}
+                      title={`Certificate PDF: ${activeModalCert.title}`}
+                    />
+                  </IframePreviewWrap>
+                ) : (
+                  <PreviewNotice role="status">
+                    No certificate PDF is available for this training yet.
+                  </PreviewNotice>
+                )}
 
-                {/* Metadata & Certified Details Panel */}
+                {/* Certificate and training details */}
                 <ModalDetailsPanel>
                   <DetailBlock>
                     <DetailLabel>Issuing Organization</DetailLabel>
@@ -1006,34 +1043,36 @@ const CertificationsShowcase = () => {
                   </DetailBlock>
 
                   <DetailBlock>
-                    <DetailLabel>Certification Domain</DetailLabel>
+                    <DetailLabel>Training area</DetailLabel>
                     <DetailValue>{activeModalCert.categoryLabel}</DetailValue>
                   </DetailBlock>
 
-                  <DetailBlock>
-                    <DetailLabel>Credential ID</DetailLabel>
-                    <CredentialBar style={{ marginTop: '0.2rem' }}>
-                      <CredentialIdText>{activeModalCert.credentialId}</CredentialIdText>
-                      <CopyButton
-                        $copied={copiedId === activeModalCert.id}
-                        onClick={(e) => handleCopyId(e, activeModalCert)}
-                        aria-label={`Copy Credential ID for ${activeModalCert.title}`}
-                      >
-                        {copiedId === activeModalCert.id ? (
-                          <>
-                            <FaCheck /> Copied!
-                          </>
-                        ) : (
-                          <>
-                            <FaCopy /> Copy
-                          </>
-                        )}
-                      </CopyButton>
-                    </CredentialBar>
-                  </DetailBlock>
+                  {activeModalCert.credentialId && (
+                    <DetailBlock>
+                      <DetailLabel>Credential ID</DetailLabel>
+                      <CredentialBar style={{ marginTop: '0.2rem' }}>
+                        <CredentialIdText>{activeModalCert.credentialId}</CredentialIdText>
+                        <CopyButton
+                          $copied={copiedId === activeModalCert.id}
+                          onClick={(e) => handleCopyId(e, activeModalCert)}
+                          aria-label={`Copy Credential ID for ${activeModalCert.title}`}
+                        >
+                          {copiedId === activeModalCert.id ? (
+                            <>
+                              <FaCheck /> Copied!
+                            </>
+                          ) : (
+                            <>
+                              <FaCopy /> Copy
+                            </>
+                          )}
+                        </CopyButton>
+                      </CredentialBar>
+                    </DetailBlock>
+                  )}
 
                   <DetailBlock>
-                    <DetailLabel>Issue Date / Period</DetailLabel>
+                    <DetailLabel>Date / period</DetailLabel>
                     <DetailValue>{activeModalCert.date}</DetailValue>
                   </DetailBlock>
 
@@ -1052,7 +1091,7 @@ const CertificationsShowcase = () => {
                   </DetailBlock>
 
                   <DetailBlock>
-                    <DetailLabel>Verified Skills & Competencies</DetailLabel>
+                    <DetailLabel>Course topics</DetailLabel>
                     <SkillsWrapper style={{ marginTop: '0.4rem' }}>
                       {activeModalCert.skills.map((s) => (
                         <SkillBadge
@@ -1072,33 +1111,35 @@ const CertificationsShowcase = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <VerifiedIndicator style={{ background: 'var(--surface-outline)', color: 'var(--title-color)' }}>
                     <PulseDot />
-                    Verified Official Credential
+                    Certificate & training details
                   </VerifiedIndicator>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <ActionLink
-                    href={activeModalCert.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FaExternalLinkAlt /> Open in New Tab
-                  </ActionLink>
+                {activeModalCert.pdfUrl && (
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <ActionLink
+                      href={activeModalCert.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FaExternalLinkAlt /> Open in New Tab
+                    </ActionLink>
 
-                  <ActionLink
-                    href={activeModalCert.pdfUrl}
-                    download
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      background: activeModalCert.theme.accent,
-                      color: '#ffffff',
-                      borderColor: 'transparent',
-                    }}
-                  >
-                    <FaDownload /> Download PDF
-                  </ActionLink>
-                </div>
+                    <ActionLink
+                      href={activeModalCert.pdfUrl}
+                      download
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        background: activeModalCert.theme.accent,
+                        color: '#ffffff',
+                        borderColor: 'transparent',
+                      }}
+                    >
+                      <FaDownload /> Download PDF
+                    </ActionLink>
+                  </div>
+                )}
               </ModalFooter>
             </ModalContent>
           </ModalOverlay>

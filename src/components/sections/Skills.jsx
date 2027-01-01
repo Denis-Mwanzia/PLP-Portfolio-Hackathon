@@ -161,7 +161,8 @@ const skillGroups = [
     skills: [
       { name: 'Django / Python', percentage: '80%' },
       { name: 'Node.js & Express', percentage: '75%' },
-      { name: 'MySQL & MongoDB', percentage: '80%' },
+      { name: 'SQL: MySQL & Oracle', percentage: '80%' },
+      { name: 'MongoDB', percentage: '75%' },
       { name: 'RESTful APIs', percentage: '85%' },
     ],
   },
@@ -171,10 +172,10 @@ const skillGroups = [
     subtitle: 'Hardware & infrastructure',
     icon: FaNetworkWired,
     skills: [
-      { name: 'Network Installation & Fiber Splicing', percentage: '90%' },
-      { name: 'MikroTik Routing & VPN', percentage: '85%' },
-      { name: 'Linux & Windows Server Admin', percentage: '80%' },
-      { name: 'Cybersecurity Fundamentals', percentage: '75%' },
+      { name: 'FTTH Fiber Installation & Maintenance', percentage: '90%' },
+      { name: 'LAN/WAN Infrastructure & Routing', percentage: '85%' },
+      { name: 'Network Fault Troubleshooting', percentage: '90%' },
+      { name: 'Cybersecurity Awareness', percentage: '75%' },
     ],
   },
   {
@@ -186,7 +187,7 @@ const skillGroups = [
       { name: 'Git & GitHub', percentage: '90%' },
       { name: 'Docker & Virtualization', percentage: '70%' },
       { name: 'Bash & PowerShell Scripting', percentage: '80%' },
-      { name: 'AWS Cloud Services', percentage: '65%' },
+      { name: 'Cloud Infrastructure Fundamentals', percentage: '65%' },
     ],
   },
 ];

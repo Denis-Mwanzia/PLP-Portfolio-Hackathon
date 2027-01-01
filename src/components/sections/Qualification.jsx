@@ -135,13 +135,29 @@ const Qualification = () => {
   const activeTabVariants = prefersReducedMotion ? reducedTabVariants : tabVariants;
 
   const educationData = [
-    { title: 'BSc in Information Technology', subtitle: 'Kabarak University',          date: '2017 - 2023'  },
-    { title: 'Full-Stack Development (MERN)',  subtitle: 'Power Learn Project Academy', date: '2025 - Present' },
+    {
+      title: 'BSc in Information Technology',
+      subtitle: 'Kabarak University · Second Class Upper Division',
+      date: 'May 2018 - Dec 2023',
+    },
+    {
+      title: 'Software Engineering (Full-Stack MERN)',
+      subtitle: 'Power Learn Project Academy',
+      date: 'Mar 2025 - Jul 2025',
+    },
   ];
 
   const workData = [
-    { title: 'Network Technician',                subtitle: 'Tabasamu Fiber Networks Limited', date: '2023'          },
-    { title: 'Freelance Developer & IT Consultant', subtitle: 'Self-Employed',                 date: '2023 - Present' },
+    {
+      title: 'Network Technician Intern',
+      subtitle: 'Tabasamu Fiber Networks Ltd',
+      date: 'May 2023 - Aug 2023',
+    },
+    {
+      title: 'Freelance Network & Fiber Technician',
+      subtitle: 'Self-employed',
+      date: 'Sep 2023 - Present',
+    },
   ];
 
   const currentItems = activeTab === 'education' ? educationData : workData;
