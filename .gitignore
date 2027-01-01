@@ -33,3 +33,7 @@ nul
 # Integrations
 .netlify
 .notebook
+
+# Ignore hidden files and directories, except this file
+.*
+!.gitignore
